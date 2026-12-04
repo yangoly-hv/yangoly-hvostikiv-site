@@ -52,6 +52,10 @@
         "href": "/tails"
       },
       {
+        "name": "Fundraisers",
+        "href": "/fundraisers"
+      },
+      {
         "name": "Partnership",
         "href": "/partnership"
       },
@@ -90,6 +94,10 @@
       {
         "name": "Tails",
         "href": "/tails"
+      },
+      {
+        "name": "Fundraisers",
+        "href": "/fundraisers"
       },
       {
         "name": "Partnership",
@@ -776,6 +784,11 @@
       "title": "Angels of Tails Charity Foundation | Join the Angels community",
       "description": "Join the Angels of Tails community — leave your details and we will get in touch",
       "keywords": "charity foundation, community, angels of tails"
+    },
+    "fundraisers": {
+      "title": "Yangoly Khvostykiv Charity Foundation | Current fundraisers",
+      "description": "Current fundraisers of the Yangoly Khvostykiv charity foundation to help animals",
+      "keywords": "charity foundation, animal help, fundraisers, donate"
     }
   },
   "Blog": {
@@ -798,5 +811,18 @@
     "connectButton": "Contact",
     "sterilize": "Sterilize",
     "supportText": "Thank you, Angel, for helping this tail"
+  },
+  "Collections": {
+    "title": "Current fundraisers",
+    "allFundraisers": "All fundraisers",
+    "support": "Support",
+    "details": "Learn more",
+    "share": "Share",
+    "copied": "Link copied",
+    "collected": "Raised",
+    "goal": "Goal",
+    "until": "until {date}",
+    "empty": "There are no active fundraisers right now.",
+    "toHome": "Back to home"
   }
 }

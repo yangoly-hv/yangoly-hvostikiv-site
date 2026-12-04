@@ -1,20 +1,16 @@
 import "server-only";
 
-import { unstable_cache } from "next/cache";
-
 import { toJarStatusFromPublic } from "../model/jarStatus";
 import { parseLongJarId } from "../model/parseLongJarId";
 import type { MonobankJarStatus, MonobankPublicJar } from "../model/types";
-
-const CACHE_SECONDS = 60;
 
 const publicJarUrl = (longJarId: string) =>
   `https://api.monobank.ua/bank/jar/${encodeURIComponent(longJarId)}`;
 
 const loadJarStatus = async (longJarId: string): Promise<MonobankJarStatus | null> => {
-  const response = await fetch(publicJarUrl(longJarId), {
-    next: { revalidate: CACHE_SECONDS },
-  });
+  // No Next.js data cache here: a timed revalidate would turn every page that
+  // reads the jar into short ISR. /api/monobank/jar/[id] caches at the CDN.
+  const response = await fetch(publicJarUrl(longJarId), { cache: "no-store" });
 
   if (!response.ok) {
     throw new Error(`Monobank public jar returned ${response.status}`);
@@ -49,12 +45,7 @@ export const getMonobankJarStatus = async (
       return null;
     }
 
-    const cached = unstable_cache(
-      () => loadJarStatus(id),
-      ["monobank-jar-status", id],
-      { revalidate: CACHE_SECONDS },
-    );
-    return await cached();
+    return await loadJarStatus(id);
   } catch (error) {
     console.error("Monobank jar status failed", {
       error: error instanceof Error ? error.message : "unknown",

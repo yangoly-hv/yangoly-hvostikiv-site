@@ -33,18 +33,6 @@ export const volunteersQuery = `
   }
 `;
 
-export const mainCollectionQuery = `
-  *[_type == "collection" && main == true][0]{
-    _id,
-    title,
-    description,
-    amount,
-    amountCollected,
-    monobankLongJarId,
-    image{asset, crop, hotspot, "url": asset->url}
-  }
-`;
-
 export const aboutFoundationQuery = `
   *[_type == "aboutFoundation"][0]{
     "title": title[$lang],

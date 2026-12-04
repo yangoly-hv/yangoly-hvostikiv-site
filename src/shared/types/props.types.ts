@@ -168,10 +168,6 @@ export interface IThankYouModalProps {
   onButtonClick?: () => void;
 }
 
-export interface IMonthlyGoalSectionProps {
-  lang: Locale;
-}
-
 export interface IModalProps extends ComponentProps<"div"> {
   isOpen: boolean;
   onClose: () => void;

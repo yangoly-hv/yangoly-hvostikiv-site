@@ -15,6 +15,7 @@ export const staticPagePaths = [
   "",
   "/blog",
   "/charity-events",
+  "/fundraisers",
   "/partnership",
   "/public-offer",
   "/reporting",

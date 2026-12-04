@@ -32,17 +32,6 @@ export type Volunteer = {
   facebookUrl?: string | null;
 };
 
-export type MainCollection = {
-  _id: string;
-  title?: Partial<Record<"uk" | "en", string>>;
-  description?: Partial<Record<"uk" | "en", ContentBlock[]>>;
-  amount?: number;
-  amountCollected?: number;
-  /** Widget longJarId for the public Monobank jar API; swapped monthly in Sanity. */
-  monobankLongJarId?: string;
-  image?: SanityImage;
-};
-
 export type AboutFoundation = {
   title: string;
   description: ContentBlock[];

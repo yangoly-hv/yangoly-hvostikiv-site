@@ -6,14 +6,12 @@ import { sanityFetch } from "@/shared/lib/sanity.server";
 import { sanityTags } from "@/shared/lib/sanityTags";
 import type {
   AboutFoundation,
-  MainCollection,
   Performance,
   TopDonor,
   Volunteer,
 } from "../model/types";
 import {
   aboutFoundationQuery,
-  mainCollectionQuery,
   performanceQuery,
   topDonorBoardQuery,
   volunteersQuery,
@@ -34,12 +32,6 @@ export const getTopDonorBoard = cache((locale: AppLocale) =>
 export const getVolunteers = cache((locale: AppLocale) =>
   sanityFetch<Volunteer[]>(volunteersQuery, { lang: locale }, {
     tags: [sanityTags.volunteersList],
-  })
-);
-
-export const getMainCollection = cache(() =>
-  sanityFetch<MainCollection | null>(mainCollectionQuery, {}, {
-    tags: [sanityTags.collectionMain],
   })
 );
 

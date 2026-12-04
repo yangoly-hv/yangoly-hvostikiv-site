@@ -7,6 +7,10 @@
     {
       "path": "/api/wayforpay/reconcile",
       "schedule": "31 3 * * *"
+    },
+    {
+      "path": "/api/cron/collections",
+      "schedule": "5 22 * * *"
     }
   ]
 }

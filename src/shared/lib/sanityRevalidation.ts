@@ -67,8 +67,8 @@ export const getRevalidationTargets = (
       target.paths.push(...localizedPaths());
       break;
     case "collection":
-      target.tags.push(sanityTags.collectionMain);
-      target.paths.push(...localizedPaths());
+      target.tags.push(sanityTags.collectionsList);
+      target.paths.push(...localizedPaths(), ...localizedPaths("/fundraisers"));
       break;
     case "perfomance":
       target.tags.push(sanityTags.performance);

@@ -67,7 +67,7 @@ describe("getMonobankJarStatus", () => {
     expect(mocks.fetch).toHaveBeenCalledWith(
       `https://api.monobank.ua/bank/jar/${LONG_JAR_ID}`,
       expect.objectContaining({
-        next: { revalidate: 60 },
+        cache: "no-store",
       }),
     );
   });

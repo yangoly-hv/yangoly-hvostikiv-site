@@ -1,7 +1,7 @@
 export const sanityTags = {
   about: "about",
   blogList: "blog:list",
-  collectionMain: "collection:main",
+  collectionsList: "collections:list",
   donorsList: "donors:list",
   events: "events",
   performance: "performance",

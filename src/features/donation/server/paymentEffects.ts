@@ -123,7 +123,7 @@ const applyCollection = async (
   }
   transaction.patch(order.collectionId, { setIfMissing: { amountCollected: 0 }, inc: { amountCollected: isActive ? amount : -amount } });
   await transaction.commit();
-  revalidateTag(sanityTags.collectionMain, { expire: 0 });
+  revalidateTag(sanityTags.collectionsList, { expire: 0 });
 };
 
 const applyTail = async (

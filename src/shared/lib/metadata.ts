@@ -18,6 +18,7 @@ type MetadataKey =
   | "partnership"
   | "volunteering"
   | "charityEvents"
+  | "fundraisers"
   | "publicOffer"
   | "eventRegistration";
 

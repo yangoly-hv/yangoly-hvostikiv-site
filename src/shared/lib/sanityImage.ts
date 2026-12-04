@@ -19,7 +19,7 @@ export const tailImageSlots = {
 
 export const imageSlots = {
   ...tailImageSlots,
-  collectionMonthlyGoal: {width: 705, height: 580},
+  collectionCard: {width: 1400, height: 1152},
   donorAvatar: {width: 160, height: 160},
   volunteerPhoto: {width: 640, height: 720},
   reportSlider: {width: 1040, height: 800},

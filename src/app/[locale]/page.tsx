@@ -8,7 +8,7 @@ import Volunteers from "@/modules/Volunteers/Volunteers";
 import ChangeLife from "@/modules/ChangeLife/ChangeLife";
 import Contacts from "@/modules/Contacts/Contacts";
 import Hero from "@/modules/Hero/Hero";
-import MonthlyGoalSection from "@/modules/MonthlyGoalSection/MonthlyGoalSection";
+import CollectionsSection from "@/modules/Collections/CollectionsSection";
 import WorkResults from "@/modules/WorkResults/WorkResults";
 import { PageParams } from "@/shared/types";
 import { setRequestLocale } from "next-intl/server";
@@ -24,7 +24,7 @@ export default async function Home({ params }: PageParams) {
       <JsonLd data={getWebSiteSchema(locale)} />
       <Hero />
       <WorkResults />
-      <MonthlyGoalSection lang={locale} />
+      <CollectionsSection lang={locale} />
       <Angels />
 
       <ChangeLife />
