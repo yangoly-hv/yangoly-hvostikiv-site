@@ -108,7 +108,7 @@ export default function HeroSlideshow({
 
       <nav
         aria-label={railLabel}
-        className="absolute bottom-[24px] left-1/2 z-30 flex -translate-x-1/2 items-center gap-[10px] rounded-full px-[18px] py-[12px] liquid-glass-chip lg:bottom-[36px] lg:left-[40px] lg:translate-x-0 xl:left-[80px]"
+        className="absolute bottom-[24px] left-1/2 z-30 flex -translate-x-1/2 items-center gap-[10px] rounded-full px-[18px] py-[12px] liquid-glass-chip lg:bottom-[36px]"
       >
         {slides.map((_, i) => (
           <button
