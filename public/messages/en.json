@@ -83,7 +83,60 @@
         "name": "Contacts",
         "href": "/#contacts"
       }
-    ]
+    ],
+    "desktopNav": [
+      {
+        "name": "Tails",
+        "href": "/tails"
+      },
+      {
+        "name": "Fundraisers",
+        "href": "/fundraisers"
+      },
+      {
+        "name": "How to help",
+        "items": [
+          {
+            "name": "Gifts",
+            "href": "/gifts"
+          },
+          {
+            "name": "Volunteering",
+            "href": "/volunteering"
+          },
+          {
+            "name": "Partnership",
+            "href": "/partnership"
+          },
+          {
+            "name": "Events",
+            "href": "/charity-events"
+          }
+        ]
+      },
+      {
+        "name": "About",
+        "items": [
+          {
+            "name": "About the fund",
+            "href": "/#about"
+          },
+          {
+            "name": "Reporting",
+            "href": "/reporting"
+          },
+          {
+            "name": "Blog",
+            "href": "/blog"
+          }
+        ]
+      },
+      {
+        "name": "Contacts",
+        "href": "/#contacts"
+      }
+    ],
+    "mainNav": "Main menu"
   },
   "Footer": {
     "navigation": [

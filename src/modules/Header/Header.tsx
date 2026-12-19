@@ -10,6 +10,7 @@ import { usePathname } from "@/i18n/navigation";
 import BurgerMenu from "@/shared/components/BurgerMenu/BurgerMenu";
 import DonateAction from "@/shared/components/DonateAction/DonateAction";
 import type { SocialLink } from "@/shared/lib/socialLinks";
+import DesktopNav from "./DesktopNav";
 
 type HeaderProps = {
   socials?: SocialLink[];
@@ -64,21 +65,22 @@ const Header = ({ socials = [], hiddenHrefs = [] }: HeaderProps) => {
           className="w-[94px] h-10 2xl:w-[112px] 2xl:h-12"
           alt={t("logoAlt")}
         />
-        <div className="flex justify-center items-center gap-4 xl:gap-8 laptop:gap-8">
+        <DesktopNav light={light} hiddenHrefs={hiddenHrefs} />
+        <div className="flex items-center justify-center gap-4 xl:gap-6 2xl:gap-8">
           <LanguageSwitcher light={light} />
           <DonateAction
             variant="outline"
             className={
               light
-                ? "hidden xl:block w-auto whitespace-nowrap xl:text-[16px] bg-transparent text-white border-white hover:text-dark hover:bg-white"
-                : "hidden xl:block w-auto whitespace-nowrap xl:text-[16px] bg-inherit text-dark border-dark hover:text-white hover:bg-dark"
+                ? "hidden lg:block w-auto whitespace-nowrap xl:text-[16px] bg-transparent text-white border-white hover:text-dark hover:bg-white"
+                : "hidden lg:block w-auto whitespace-nowrap xl:text-[16px] bg-inherit text-dark border-dark hover:text-white hover:bg-dark"
             }
             color="text-dark bg-orange"
             buttonText={t("donateButton")}
           />
           <button
             type="button"
-            className={`ml-auto transition-colors duration-300 ${
+            className={`ml-auto transition-colors duration-300 lg:hidden ${
               light ? "text-white" : "text-dark"
             }`}
             aria-label={t("openMenu")}

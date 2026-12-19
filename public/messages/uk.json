@@ -83,7 +83,60 @@
         "name": "Контакти",
         "href": "/#contacts"
       }
-    ]
+    ],
+    "desktopNav": [
+      {
+        "name": "Хвостики",
+        "href": "/tails"
+      },
+      {
+        "name": "Актуальні збори",
+        "href": "/fundraisers"
+      },
+      {
+        "name": "Як допомогти",
+        "items": [
+          {
+            "name": "Подарунки",
+            "href": "/gifts"
+          },
+          {
+            "name": "Волонтерство",
+            "href": "/volunteering"
+          },
+          {
+            "name": "Партнерство",
+            "href": "/partnership"
+          },
+          {
+            "name": "Благодійні заходи",
+            "href": "/charity-events"
+          }
+        ]
+      },
+      {
+        "name": "Про фонд",
+        "items": [
+          {
+            "name": "Про фонд",
+            "href": "/#about"
+          },
+          {
+            "name": "Звітність",
+            "href": "/reporting"
+          },
+          {
+            "name": "Блог",
+            "href": "/blog"
+          }
+        ]
+      },
+      {
+        "name": "Контакти",
+        "href": "/#contacts"
+      }
+    ],
+    "mainNav": "Головне меню"
   },
   "Footer": {
     "navigation": [
