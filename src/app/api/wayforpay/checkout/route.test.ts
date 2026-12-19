@@ -17,6 +17,11 @@ vi.mock("@/shared/lib/env.server", () => ({
 vi.mock("@/shared/lib/sanity", () => ({
   default: { fetch: mocks.contentFetch },
 }));
+vi.mock("@/shared/lib/exchangeRates.server", () => ({
+  getExchangeRates: async () => ({ USD: 41.5, EUR: 48, source: "live" }),
+  toUah: (amount: number, currency: "UAH" | "USD" | "EUR", rates: { USD: number; EUR: number }) =>
+    currency === "UAH" ? amount : Math.round(amount * rates[currency]),
+}));
 
 import { POST } from "./route";
 
@@ -138,19 +143,102 @@ describe("POST /api/wayforpay/checkout", () => {
     expect(mocks.createOrder).toHaveBeenCalledWith(expect.objectContaining({ returnPath: "/" }));
   });
 
-  it("rejects foundation and collection checkout while WayForPay is tails-only", async () => {
-    const foundation = await POST(request({ amount: 500, isAgreed: true }));
-    expect(foundation.status).toBe(400);
+  it("checkout: signs a one-time foundation donation without a target", async () => {
+    const response = await POST(request({ amount: 300, isAgreed: true, donationPurpose: "foundation", returnPath: "/en/donate" }));
+    expect(response.status).toBe(200);
+    const body = await response.json();
+    expect(body).toMatchObject({ amount: 300, currency: "UAH", language: "EN" });
+    expect(mocks.contentFetch).not.toHaveBeenCalled();
+    expect(mocks.createOrder).toHaveBeenCalledWith(
+      expect.objectContaining({ donationPurpose: "foundation", donationTargetName: "Підтримка роботи фонду", amountMinor: 30000 }),
+    );
+  });
 
-    const collection = await POST(
+  it("checkout: signs a monthly foundation donation with recurring consent", async () => {
+    const response = await POST(
+      request({ amount: 500, isAgreed: true, donationPurpose: "foundation", donationSchedule: "monthly", isRecurringAgreed: true }),
+    );
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toMatchObject({ regularMode: "monthly", regularAmount: 500 });
+  });
+
+  it("checkout: converts a dollar amount to hryvnias at the NBU rate", async () => {
+    const response = await POST(request({ amount: 25, currency: "USD", isAgreed: true, donationPurpose: "foundation" }));
+    expect(response.status).toBe(200);
+    const body = await response.json();
+    expect(body).toMatchObject({ amount: 1038, currency: "UAH" });
+    expect(mocks.createOrder).toHaveBeenCalledWith(
+      expect.objectContaining({ amountMinor: 103800, inputAmount: 25, inputCurrency: "USD", exchangeRate: 41.5 }),
+    );
+  });
+
+  it("checkout: converts a euro amount to hryvnias at the NBU rate", async () => {
+    const response = await POST(request({ amount: 10, currency: "EUR", isAgreed: true, donationPurpose: "foundation" }));
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toMatchObject({ amount: 480 });
+  });
+
+  it("checkout: signs a fundraiser donation and links it to the collection", async () => {
+    mocks.contentFetch.mockResolvedValue({ _id: "collection.main", name: "Корм на зиму" });
+    const response = await POST(
+      request({ amount: 700, isAgreed: true, donationPurpose: "collection", donationTargetId: "collection.main" }),
+    );
+    expect(response.status).toBe(200);
+    expect(mocks.contentFetch).toHaveBeenCalledWith(expect.stringContaining('_type == "collection"'), { targetId: "collection.main" });
+    expect(mocks.createOrder).toHaveBeenCalledWith(
+      expect.objectContaining({ donationPurpose: "collection", collectionId: "collection.main", donationTargetName: "Корм на зиму" }),
+    );
+  });
+
+  it("checkout: signs a gift at its server price times quantity and stores the donor extras", async () => {
+    vi.stubEnv("PAYMENTS_ENCRYPTION_KEY", Buffer.alloc(32, 7).toString("base64"));
+    mocks.contentFetch.mockResolvedValue({ _id: "gift.food60", name: "Запас корму на місяць", priceUah: 5100 });
+    const response = await POST(
       request({
-        amount: 500,
+        amount: 10200,
+        quantity: 2,
         isAgreed: true,
-        donationPurpose: "collection",
-        donationTargetId: "collection.main",
+        donationPurpose: "gift",
+        donationTargetId: "gift.food60",
+        email: "John@Example.com",
+        donorPhotoAssetId: "image-0123456789abcdef0123-800x600-jpg",
+        fullName: "John Miller",
       }),
     );
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toMatchObject({ amount: 10200, clientEmail: "john@example.com" });
+    const order = mocks.createOrder.mock.calls[0]![0];
+    expect(order).toMatchObject({ donationPurpose: "gift", donationTargetId: "gift.food60", quantity: 2, donorPhotoAssetId: "image-0123456789abcdef0123-800x600-jpg" });
+    expect(order.donorEmailEncrypted).toMatchObject({ algorithm: "aes-256-gcm" });
+    expect(JSON.stringify(order)).not.toContain("john@example.com");
+    vi.unstubAllEnvs();
+  });
+
+  it("checkout: rejects a gift whose amount does not match the server price", async () => {
+    mocks.contentFetch.mockResolvedValue({ _id: "gift.food60", name: "Корм", priceUah: 5100 });
+    const response = await POST(request({ amount: 100, isAgreed: true, donationPurpose: "gift", donationTargetId: "gift.food60" }));
+    expect(response.status).toBe(409);
+    expect(mocks.createOrder).not.toHaveBeenCalled();
+  });
+
+  it("checkout: accepts any amount above the minimum for an 'other amount' gift", async () => {
+    mocks.contentFetch.mockResolvedValue({ _id: "gift.other", name: "Інша сума", allowCustomAmount: true, minAmountUah: 1000 });
+    const low = await POST(request({ amount: 500, isAgreed: true, donationPurpose: "gift", donationTargetId: "gift.other" }));
+    expect(low.status).toBe(409);
+    const ok = await POST(request({ amount: 25000, isAgreed: true, donationPurpose: "gift", donationTargetId: "gift.other" }));
+    expect(ok.status).toBe(200);
+  });
+
+  it("checkout: rejects unknown fundraiser and gift targets and foreign currency for gifts", async () => {
+    mocks.contentFetch.mockResolvedValue(null);
+    const collection = await POST(request({ amount: 500, isAgreed: true, donationPurpose: "collection", donationTargetId: "collection.x" }));
     expect(collection.status).toBe(400);
+    const gift = await POST(request({ amount: 500, isAgreed: true, donationPurpose: "gift", donationTargetId: "gift.x" }));
+    expect(gift.status).toBe(400);
+    const noPurpose = await POST(request({ amount: 500, isAgreed: true }));
+    expect(noPurpose.status).toBe(400);
+    const giftUsd = await POST(request({ amount: 50, currency: "USD", isAgreed: true, donationPurpose: "gift", donationTargetId: "gift.food60" }));
+    expect(giftUsd.status).toBe(400);
     expect(mocks.createOrder).not.toHaveBeenCalled();
   });
 

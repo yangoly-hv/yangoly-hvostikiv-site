@@ -35,7 +35,7 @@ export default function ChangeLifeImagesDesk() {
     lg:w-[518px] xl:w-[671px] aspect-1460/1040"
       >
         <SafeImage
-          src="/images/home/changeLife/dogs.png"
+          src="/images/home/changeLife/dogs.webp"
           alt="dogs"
           width={1460}
           height={1040}

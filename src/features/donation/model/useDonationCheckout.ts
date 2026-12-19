@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
+import { trackDonationStarted } from "@/shared/lib/analytics";
 import { trackDonatePaymentStartedClick } from "@/shared/lib/metaPixel";
 import { useReturnPath } from "@/shared/hooks/useReturnPath";
 import { createCheckout } from "../api/createCheckout";
@@ -60,6 +61,13 @@ export function useDonationCheckout({
             name: donationTarget?.targetName,
             donorName: isAnonymous ? undefined : fullName?.trim() || undefined,
             value: amount,
+            schedule: donationSchedule,
+          });
+          trackDonationStarted({
+            value: amount,
+            currency: "UAH",
+            purpose: donationTarget?.purpose,
+            name: donationTarget?.targetName,
             schedule: donationSchedule,
           });
           await createCheckout({

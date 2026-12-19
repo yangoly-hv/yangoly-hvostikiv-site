@@ -19,6 +19,9 @@ type MetadataKey =
   | "volunteering"
   | "charityEvents"
   | "fundraisers"
+  | "donate"
+  | "gifts"
+  | "giftsBoard"
   | "publicOffer"
   | "eventRegistration";
 

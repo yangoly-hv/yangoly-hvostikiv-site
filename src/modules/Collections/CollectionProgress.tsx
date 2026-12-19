@@ -10,7 +10,7 @@ const formatUah = (amount: number) =>
   Math.floor(amount).toLocaleString("uk-UA").replace(/ /g, " ");
 
 type CollectionProgressProps = {
-  collection: Pick<CollectionViewModel, "goal" | "collected" | "title">;
+  collection: Pick<CollectionViewModel, "goal" | "collected" | "collectedOnSite" | "title">;
   labels: Pick<CollectionLabels, "collected" | "goal">;
   jar: JarProgressState;
 };
@@ -29,7 +29,8 @@ export default function CollectionProgress({ collection, labels, jar }: Collecti
   }
 
   const live = jar.state === "ready" ? jar.progress : null;
-  const current = live ? live.balanceUah : collection.collected;
+  // The jar does not see card payments made on the site, so add them.
+  const current = live ? live.balanceUah + collection.collectedOnSite : collection.collected;
   const goal = live?.goalUah ?? collection.goal;
   const hasGoal = typeof goal === "number" && goal > 0;
 

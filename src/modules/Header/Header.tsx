@@ -13,9 +13,10 @@ import type { SocialLink } from "@/shared/lib/socialLinks";
 
 type HeaderProps = {
   socials?: SocialLink[];
+  hiddenHrefs?: readonly string[];
 };
 
-const Header = ({ socials = [] }: HeaderProps) => {
+const Header = ({ socials = [], hiddenHrefs = [] }: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const t = useTranslations("Header");
   const pathname = usePathname();
@@ -92,6 +93,7 @@ const Header = ({ socials = [] }: HeaderProps) => {
         onClose={() => setIsMenuOpen(false)}
         isOpen={isMenuOpen}
         socials={socials}
+        hiddenHrefs={hiddenHrefs}
       />
     </header>
   );

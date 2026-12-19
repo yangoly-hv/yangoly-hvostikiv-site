@@ -115,7 +115,7 @@ const Contacts = async () => {
             className="w-[274px] h-auto absolute bottom-0 left-[60px] -z-10"
         />
         <SafeImage
-          src="/images/contacts-dog.png"
+          src="/images/contacts-dog.webp"
           alt="Two dogs"
           width={682}
           height={571}

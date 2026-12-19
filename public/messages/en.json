@@ -56,6 +56,10 @@
         "href": "/fundraisers"
       },
       {
+        "name": "Gifts",
+        "href": "/gifts"
+      },
+      {
         "name": "Partnership",
         "href": "/partnership"
       },
@@ -100,6 +104,10 @@
         "href": "/fundraisers"
       },
       {
+        "name": "Gifts",
+        "href": "/gifts"
+      },
+      {
         "name": "Partnership",
         "href": "/partnership"
       },
@@ -126,7 +134,11 @@
       "address": "4 Pavla Tychyny Avenue, Kyiv, 02098, Ukraine"
     },
     "logoAlt": "Angels of Tails",
-    "createdBy": "Created by:"
+    "createdBy": "Created by:",
+    "donate": "Donate",
+    "offer": "Public offer agreement",
+    "requisitesTitle": "Bank details",
+    "allRequisites": "All bank details"
   },
   "Hero": {
     "title": "Help animals feel needed in this world",
@@ -789,6 +801,21 @@
       "title": "Yangoly Khvostykiv Charity Foundation | Current fundraisers",
       "description": "Current fundraisers of the Yangoly Khvostykiv charity foundation to help animals",
       "keywords": "charity foundation, animal help, fundraisers, donate"
+    },
+    "donate": {
+      "title": "Donate to Angels of Tails | Online donation",
+      "description": "Support the Angels of Tails shelter: a one-time or monthly card donation on the site, a Monobank jar and bank details.",
+      "keywords": "donate, animal shelter Ukraine, charity, online donation"
+    },
+    "gifts": {
+      "title": "Gift catalog for shelter animals | Angels of Tails",
+      "description": "Choose a specific gift for the shelter's dogs and cats: food, medicine, a kennel. The foundation shows a photo report after the purchase.",
+      "keywords": "shelter gift, buy food for shelter, help animals Ukraine"
+    },
+    "giftsBoard": {
+      "title": "Thank-you board | Angels of Tails",
+      "description": "Donors who gave the animals food, treatment and warmth. Photo reports from the shelter.",
+      "keywords": "thank-you board, donors, photo report"
     }
   },
   "Blog": {
@@ -823,6 +850,121 @@
     "goal": "Goal",
     "until": "until {date}",
     "empty": "There are no active fundraisers right now.",
-    "toHome": "Back to home"
+    "toHome": "Back to home",
+    "jarLink": "or via the Monobank jar",
+    "checkoutTitle": "Support the fundraiser"
+  },
+  "Checkout": {
+    "amountTitle": "Amount",
+    "otherAmount": "Other amount",
+    "otherAmountPlaceholder": "Enter amount",
+    "oneTime": "One-time",
+    "monthly": "Monthly",
+    "scheduleLabel": "How often",
+    "currencyLabel": "Currency",
+    "donorTitle": "Your details",
+    "name": "Name",
+    "namePlaceholder": "How to sign you",
+    "hideName": "Don't show my name",
+    "email": "Email for the photo report",
+    "emailPlaceholder": "you@example.com",
+    "emailInvalid": "Check the email",
+    "comment": "Comment for the shelter (any language)",
+    "commentPlaceholder": "Optional",
+    "photo": "Add your photo (optional)",
+    "photoHint": "JPG, PNG or WebP. It appears on the Thank-you board after the report.",
+    "photoUploading": "Uploading…",
+    "photoAdded": "Photo added",
+    "photoRemove": "Remove",
+    "photoError": "Could not upload the photo. Try another one.",
+    "quantity": "Quantity",
+    "decrease": "Less",
+    "increase": "More",
+    "pay": "Pay {amount}",
+    "payMonthly": "Give {amount} monthly",
+    "charged": "We will charge {uah} at the National Bank of Ukraine rate. Your bank converts from your card currency.",
+    "secure": "Secure payment by WayForPay: a card from any country, Apple Pay, Google Pay.",
+    "minAmount": "Minimum {amount}",
+    "giftNote": "This is a targeted charitable contribution, not a purchase of goods: the foundation buys the gift itself and shows a photo report.",
+    "close": "Close"
+  },
+  "DonatePage": {
+    "title": "Support the foundation",
+    "lede": "Pay by card right on the site. One-time or monthly.",
+    "giftsTitle": "Gifts for the animals",
+    "giftsText": "Pick a specific item from the catalog: food, medicine, a kennel. We show a photo report after the purchase.",
+    "giftsButton": "Gift catalog",
+    "jarTitle": "Monobank jar",
+    "jarText": "If a jar transfer is easier for you.",
+    "jarButton": "Open the jar",
+    "requisitesTitle": "Bank details"
+  },
+  "Requisites": {
+    "title": "Bank details",
+    "edrpou": "EDRPOU code",
+    "iban": "IBAN (UAH)",
+    "ibanUsd": "IBAN (USD)",
+    "ibanEur": "IBAN (EUR)",
+    "bank": "Bank",
+    "swift": "SWIFT",
+    "purpose": "Payment reference",
+    "purposeValue": "Charitable donation",
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "Gifts": {
+    "title": "Gift catalog",
+    "lede": "Choose what to buy for the animals. The foundation shows a photo report after the purchase.",
+    "categories": {
+      "all": "All",
+      "food": "Food",
+      "treatment": "Treatment",
+      "enclosures": "Enclosures",
+      "care": "Care"
+    },
+    "sortLabel": "Sort",
+    "sort": {
+      "needed": "Most needed",
+      "cheap": "Cheapest",
+      "expensive": "Most expensive"
+    },
+    "buy": "Buy",
+    "urgent": "Urgent",
+    "anyAmount": "Any amount",
+    "from": "from {amount}",
+    "forWhom": "For: {recipient}",
+    "why": "Why it is needed",
+    "boardHint": "Gifts from ${usd} put you on the Thank-you board after the report.",
+    "boardLink": "Thank-you board",
+    "recent": "Already given",
+    "empty": "The catalog is coming soon.",
+    "back": "All gifts",
+    "count": "{count, plural, one {# gift} other {# gifts}}",
+    "homeTitle": "Gifts for the animals",
+    "homeLede": "Pick a specific item: food, medicine or a kennel. We show a photo report after the purchase.",
+    "homeAll": "Full catalog"
+  },
+  "Board": {
+    "title": "Thank-you board",
+    "lede": "Donors with gifts from ${usd} appear here.",
+    "recent": "Recent",
+    "top": "Top donors",
+    "bought": "Gave: {gift}",
+    "anonymous": "Anonymous donor",
+    "donorComment": "Donor's comment",
+    "reply": "Shelter's reply",
+    "purchases": "{count, plural, one {# gift} other {# gifts}}",
+    "empty": "The first thanks appear after the first report.",
+    "toCatalog": "To the catalog"
+  },
+  "GiftReports": {
+    "title": "Gift reports",
+    "period": "{start} – {end}",
+    "bought": "Bought",
+    "fromSite": "Received on the site",
+    "catalog": "catalog",
+    "item": "Gift",
+    "count": "Quantity",
+    "sum": "Amount"
   }
 }

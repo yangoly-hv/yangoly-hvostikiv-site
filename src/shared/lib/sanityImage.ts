@@ -24,6 +24,9 @@ export const imageSlots = {
   volunteerPhoto: {width: 640, height: 720},
   reportSlider: {width: 1040, height: 800},
   reportModal: {width: 1560, height: 1200},
+  giftCard: {width: 800, height: 600},
+  giftMain: {width: 1200, height: 900},
+  boardPhoto: {width: 800, height: 600},
 } as const;
 
 export type ImageSlot = keyof typeof imageSlots;
