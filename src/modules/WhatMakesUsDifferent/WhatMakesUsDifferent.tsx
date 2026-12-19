@@ -13,7 +13,7 @@ const WhatMakesUsDifferent = async () => {
   return (
     <section className="relative bg-white rounded-[8px] pt-[40px] pb-[32px] lg:pt-[92px] lg:pb-[90px]">
       <PawIcon className="absolute top-[17px] lg:top-[83px] left-[calc(50%+13px)] lg:left-[calc(50%-193px)] w-[143px] h-[143px] lg:w-[133px] lg:h-[133px] text-orange rotate-[120.38deg] lg:rotate-[-137deg] opacity-30" />
-      <div className="container mx-auto px-[16px] lg:px-[40px]">
+      <div className="site-container">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

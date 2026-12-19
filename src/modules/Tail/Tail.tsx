@@ -23,12 +23,12 @@ export default function Tail({
 }: TailProps) {
   return (
     <section>
-      <div className="mx-auto container pt-8 pb-5 px-4 xl:px-10">
+      <div className="site-container pt-8 pb-5">
         <TailInfo tail={tail} translation={translation} />
       </div>
 
       <div className="pt-10">
-        <div className="container mx-auto px-4 xl:px-10">
+        <div className="site-container">
           <div className="mt-8">
             <Link
               className="group flex justify-center lg:justify-between items-center font-arial font-black uppercase text-[24px] lg:text-[32px] leading-[130%] transition-colors duration-300 focus-visible:text-gray/60 xl:hover:text-gray/60"

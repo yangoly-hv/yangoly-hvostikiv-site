@@ -10,7 +10,7 @@ const Benefits = async () => {
 
   return (
     <div className="bg-green lg:py-[48px] pt-[25px] pb-[43px] lg:pb-0">
-      <div className="container  mx-auto px-4   lg:px-[40px] xl:px-[187px] ">
+      <div className="site-container ">
         <div className="lg:hidden relative aspect-328/286 max-w-[540px] mx-auto w-full h-auto rounded-[8px] overflow-hidden">
           <SafeImage src="/images/events/benefits-desk.webp" className="w-full h-full object-cover" alt="Pet" fill />
         </div>

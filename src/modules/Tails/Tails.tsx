@@ -39,7 +39,7 @@ export default function Tails({ data, translation, lang, filter, page, filterOpt
   };
 
   return (
-    <section className="mx-auto container pt-[60px] lg:pt-8 pb-[100px] lg:pb-[148px] px-4 xl:px-10">
+    <section className="site-container pt-[60px] lg:pt-8 pb-[100px] lg:pb-[148px]">
       <h1 className="sr-only">{translation.allTails}</h1>
       <motion.div variants={fadeIn} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0}>
         <Filter selectedFilter={filter} options={filterOptions} />

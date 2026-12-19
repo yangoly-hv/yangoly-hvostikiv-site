@@ -10,12 +10,14 @@ import { usePathname } from "@/i18n/navigation";
 import BurgerMenu from "@/shared/components/BurgerMenu/BurgerMenu";
 import DonateAction from "@/shared/components/DonateAction/DonateAction";
 import type { SocialLink } from "@/shared/lib/socialLinks";
+import DesktopNav from "./DesktopNav";
 
 type HeaderProps = {
   socials?: SocialLink[];
+  hiddenHrefs?: readonly string[];
 };
 
-const Header = ({ socials = [] }: HeaderProps) => {
+const Header = ({ socials = [], hiddenHrefs = [] }: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const t = useTranslations("Header");
   const pathname = usePathname();
@@ -33,7 +35,9 @@ const Header = ({ socials = [] }: HeaderProps) => {
 
   return (
     <header className="fixed left-0 right-0 top-0 z-50 py-2 lg:py-3">
-      <div className="relative z-10 mx-1 flex max-w-7xl items-center justify-between rounded-full px-3 py-2 sm:mx-2 sm:px-4 lg:mx-8 xl:mx-auto xl:w-[calc(100%-64px)] xl:px-6">
+      <div className="site-container">
+      {/* The pill reaches into the gutter so the logo and the menu button sit on the content edges. */}
+      <div className="relative z-10 -mx-3 flex items-center justify-between rounded-full px-3 py-2 sm:-mx-4 sm:px-4 xl:-mx-6 xl:px-6">
         <div
           className={`absolute inset-0 -z-10 rounded-full bg-[linear-gradient(90.95deg,rgba(231,231,231,0.8)_52.25%,rgba(255,255,255,0.8)_99.18%)] shadow-[inset_0px_4px_12.6px_0px_rgba(255,255,255,0.25)] backdrop-blur-[10px] transition-opacity duration-500 ease-out ${
             glass ? "opacity-100" : "opacity-0"
@@ -61,21 +65,22 @@ const Header = ({ socials = [] }: HeaderProps) => {
           className="w-[94px] h-10 2xl:w-[112px] 2xl:h-12"
           alt={t("logoAlt")}
         />
-        <div className="flex justify-center items-center gap-4 xl:gap-8 laptop:gap-8">
+        <DesktopNav light={light} hiddenHrefs={hiddenHrefs} />
+        <div className="flex items-center justify-center gap-4 xl:gap-6 2xl:gap-8">
           <LanguageSwitcher light={light} />
           <DonateAction
             variant="outline"
             className={
               light
-                ? "hidden xl:block w-auto whitespace-nowrap xl:text-[16px] bg-transparent text-white border-white hover:text-dark hover:bg-white"
-                : "hidden xl:block w-auto whitespace-nowrap xl:text-[16px] bg-inherit text-dark border-dark hover:text-white hover:bg-dark"
+                ? "hidden lg:block w-auto whitespace-nowrap xl:text-[16px] bg-transparent text-white border-white hover:text-dark hover:bg-white"
+                : "hidden lg:block w-auto whitespace-nowrap xl:text-[16px] bg-inherit text-dark border-dark hover:text-white hover:bg-dark"
             }
             color="text-dark bg-orange"
             buttonText={t("donateButton")}
           />
           <button
             type="button"
-            className={`ml-auto transition-colors duration-300 ${
+            className={`ml-auto transition-colors duration-300 lg:hidden ${
               light ? "text-white" : "text-dark"
             }`}
             aria-label={t("openMenu")}
@@ -85,10 +90,12 @@ const Header = ({ socials = [] }: HeaderProps) => {
           </button>
         </div>
       </div>
+      </div>
       <BurgerMenu
         onClose={() => setIsMenuOpen(false)}
         isOpen={isMenuOpen}
         socials={socials}
+        hiddenHrefs={hiddenHrefs}
       />
     </header>
   );

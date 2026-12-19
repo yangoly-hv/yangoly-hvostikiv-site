@@ -11,8 +11,8 @@ const About = async ({lang}: {lang: AppLocale}) => {
   if (!about) return null;
 
   return (
-    <section id="about" className="mb-[100px]">
-      <div className="container px-4 xl:px-10 mx-auto ">
+    <section id="about" className="section-y scroll-mt-[96px]">
+      <div className="site-container ">
         <AboutUs about={about} translation={aboutUs} />
       </div>
     </section>

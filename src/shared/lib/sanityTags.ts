@@ -11,6 +11,9 @@ export const sanityTags = {
   sitemap: "sitemap",
   tailsList: "tails:list",
   volunteersList: "volunteers:list",
+  giftsList: "gifts:list",
+  giftsBoard: "gifts:board",
+  giftReports: "gifts:reports",
   blogPost: (slug: string) => `blog:${slug}`,
   report: (slug: string) => `report:${slug}`,
   tail: (slug: string) => `tail:${slug}`,
@@ -28,6 +31,9 @@ export const supportedSanityDocumentTypes = [
   "aboutFoundation",
   "events",
   "siteSettings",
+  "gift",
+  "giftPurchase",
+  "giftReport",
 ] as const;
 
 export type SupportedSanityDocumentType =

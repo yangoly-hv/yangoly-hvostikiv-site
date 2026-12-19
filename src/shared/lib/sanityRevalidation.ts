@@ -90,6 +90,20 @@ export const getRevalidationTargets = (
       target.tags.push(sanityTags.siteSettings);
       target.paths.push(...localizedPaths());
       break;
+    case "gift":
+      target.tags.push(sanityTags.giftsList, sanityTags.sitemap);
+      target.paths.push(...localizedPaths("/gifts"));
+      addSlugTargets(target, payload.oldSlug, "/gifts", () => sanityTags.giftsList);
+      addSlugTargets(target, payload.newSlug, "/gifts", () => sanityTags.giftsList);
+      break;
+    case "giftPurchase":
+      target.tags.push(sanityTags.giftsBoard);
+      target.paths.push(...localizedPaths("/gifts/board"));
+      break;
+    case "giftReport":
+      target.tags.push(sanityTags.giftReports);
+      target.paths.push(...localizedPaths("/reporting"));
+      break;
   }
 
   return {

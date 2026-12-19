@@ -32,7 +32,7 @@ export default async function EventRegistrationPage({ params }: PageParams) {
 
   return (
     <section className="bg-orange-bg">
-      <div className="container mx-auto px-4 pb-10 pt-8 md:pb-12 md:pt-10 xl:px-10">
+      <div className="site-container pb-10 pt-8 md:pb-12 md:pt-10">
         <h1 className="mb-2 text-center font-arial text-[22px] font-black uppercase leading-[120%] text-dark md:mb-3 md:text-[32px] lg:text-[40px]">
           {copy.title}
         </h1>

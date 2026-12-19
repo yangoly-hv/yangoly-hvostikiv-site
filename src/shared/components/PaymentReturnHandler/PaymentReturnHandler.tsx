@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 
 import { isPaymentStatus, type PaymentStatus } from "@/features/donation/model/payment";
 import { useModal } from "@/providers/ModalProvider";
+import { trackDonationPaid } from "@/shared/lib/analytics";
 import { trackDonateConversion } from "@/shared/lib/metaPixel";
 
 const maxStatusChecks = 15;
@@ -71,6 +72,13 @@ export default function PaymentReturnHandler() {
               "currency" in data &&
               typeof data.currency === "string"
             ) {
+              trackDonationPaid({
+                transactionId: orderReference,
+                value: data.value,
+                currency: data.currency,
+                purpose,
+                name,
+              });
               trackDonateConversion({
                 orderReference,
                 value: data.value,

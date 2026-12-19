@@ -5,7 +5,10 @@ const mocks = vi.hoisted(() => ({
   fetch: vi.fn(),
   delete: vi.fn(),
   commit: vi.fn(),
+  cleanupDonorPhotos: vi.fn(),
 }));
+
+vi.mock("../../donor-photo/cleanup", () => ({ cleanupDonorPhotos: mocks.cleanupDonorPhotos }));
 
 vi.mock("@/shared/lib/env.server", () => ({ getRequiredEnv: mocks.getRequiredEnv }));
 vi.mock("@/shared/lib/sanity.payments", () => ({
@@ -26,6 +29,7 @@ describe("GET /api/wayforpay/cleanup", () => {
     mocks.getRequiredEnv.mockReturnValue("cleanup-secret");
     mocks.fetch.mockResolvedValue([]);
     mocks.commit.mockResolvedValue({});
+    mocks.cleanupDonorPhotos.mockResolvedValue(3);
   });
 
   it("requires the cron secret", async () => {
@@ -44,7 +48,7 @@ describe("GET /api/wayforpay/cleanup", () => {
     );
 
     expect(response.status).toBe(200);
-    await expect(response.json()).resolves.toEqual({ deleted: 2 });
+    await expect(response.json()).resolves.toEqual({ deleted: 2, donorPhotosDeleted: 3 });
     expect(mocks.delete).toHaveBeenNthCalledWith(1, "donateOrder.old-1");
     expect(mocks.delete).toHaveBeenNthCalledWith(2, "donateOrder.old-2");
     expect(mocks.commit).toHaveBeenCalledOnce();

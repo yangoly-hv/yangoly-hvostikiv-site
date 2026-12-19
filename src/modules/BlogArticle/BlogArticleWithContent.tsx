@@ -17,8 +17,8 @@ export default function BlogArticleWithContent({
   const displayReadingTime = readingTime ?? 1;
 
   return (
-    <section className="text-dark mx-auto container pt-[60px] lg:pt-[96px] pb-[60px]">
-      <div className="container px-4 xl:px-10">
+    <section className="text-dark pt-[60px] lg:pt-[96px] pb-[60px]">
+      <div className="site-container">
         <BlogArticleHero
           title={title}
           description={description}

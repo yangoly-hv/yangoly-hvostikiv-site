@@ -39,6 +39,8 @@ describe("donation schemas", () => {
       isAgreed: true,
       donationSchedule: "oneTime",
       isRecurringAgreed: false,
+      currency: "UAH",
+      quantity: 1,
       returnPath: "/uk/fundraising",
     });
   });
@@ -94,28 +96,21 @@ describe("donation schemas", () => {
     expect(result).toMatchObject({ fullName: "", isAnonymous: true });
   });
 
-  it("rejects foundation and collection checkout while WayForPay is tails-only", () => {
+  it("requires a purpose, and a target for fundraisers and gifts", () => {
+    expect(createCheckoutRequestSchema.safeParse({ amount: 500, isAgreed: true }).success).toBe(false);
+    expect(createCheckoutRequestSchema.safeParse({ amount: 500, isAgreed: true, donationPurpose: "foundation" }).success).toBe(true);
+    expect(createCheckoutRequestSchema.safeParse({ amount: 500, isAgreed: true, donationPurpose: "collection" }).success).toBe(false);
+    expect(createCheckoutRequestSchema.safeParse({ amount: 500, isAgreed: true, donationPurpose: "gift" }).success).toBe(false);
     expect(
-      createCheckoutRequestSchema.safeParse({
-        amount: 500,
-        isAgreed: true,
-      }).success,
-    ).toBe(false);
-    expect(
-      createCheckoutRequestSchema.safeParse({
-        amount: 500,
-        isAgreed: true,
-        donationPurpose: "foundation",
-      }).success,
-    ).toBe(false);
-    expect(
-      createCheckoutRequestSchema.safeParse({
-        amount: 500,
-        isAgreed: true,
-        donationPurpose: "collection",
-        donationTargetId: "collection.main",
-      }).success,
-    ).toBe(false);
+      createCheckoutRequestSchema.safeParse({ amount: 500, isAgreed: true, donationPurpose: "gift", donationTargetId: "gift.a" }).success,
+    ).toBe(true);
+  });
+
+  it("validates the donor email and photo asset id", () => {
+    const base = { amount: 500, isAgreed: true, donationPurpose: "foundation" };
+    expect(createCheckoutRequestSchema.safeParse({ ...base, email: "not-an-email" }).success).toBe(false);
+    expect(createCheckoutRequestSchema.safeParse({ ...base, email: " A@B.co " }).data?.email).toBe("a@b.co");
+    expect(createCheckoutRequestSchema.safeParse({ ...base, donorPhotoAssetId: "https://evil" }).success).toBe(false);
   });
 
   it("requires explicit recurring consent and enforces schedules by purpose", () => {

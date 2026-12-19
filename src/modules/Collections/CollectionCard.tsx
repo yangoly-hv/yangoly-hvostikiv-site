@@ -98,6 +98,7 @@ export default function CollectionCard({
         ) : null}
 
         <CollectionFunding
+          locale={locale}
           collection={collection}
           labels={labels}
           secondary={

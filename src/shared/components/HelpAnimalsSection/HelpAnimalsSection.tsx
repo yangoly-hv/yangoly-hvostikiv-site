@@ -11,7 +11,7 @@ const HelpAnimalsSection = async () => {
   const t = await getTranslations("CharityEvents.helpAnimal");
   const list = (await t.raw("list")) as IHelpAnimalsListItem[];
   return (
-    <section className="container px-4 xl:px-[40px] pb-[107px] lg:pb-[120px] mx-auto">
+    <section className="site-container pb-[107px] lg:pb-[120px]">
       <motion.div
         variants={containerVariants}
         initial="hidden"
