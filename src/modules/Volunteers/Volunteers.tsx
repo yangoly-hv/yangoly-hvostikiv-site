@@ -17,7 +17,7 @@ export default async function Volunteers() {
   const t = await getTranslations("Volunteers");
 
   return (
-    <section className="relative mb-[100px] overflow-hidden py-2 xl:mb-[120px]">
+    <section className="section-y relative overflow-hidden">
       <div
         aria-hidden
         className="pointer-events-none absolute -top-24 right-[-120px] h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(255,214,153,0.55),transparent_65%)] blur-2xl"
@@ -26,7 +26,7 @@ export default async function Volunteers() {
         aria-hidden
         className="pointer-events-none absolute bottom-[-120px] left-[-100px] h-[400px] w-[400px] rounded-full bg-[radial-gradient(circle,rgba(112,148,128,0.35),transparent_65%)] blur-2xl"
       />
-      <div className="container relative mx-auto px-4 xl:px-10">
+      <div className="site-container relative">
         <AnimatedWrapper
           as="h2"
           animation={fadeInAnimation({ y: 30 })}

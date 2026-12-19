@@ -30,7 +30,7 @@ export default async function VolunteeringPage({ params }: PageParams) {
           description: t("title"),
         })}
       />
-      <div className="container px-4 xl:px-[40px] mx-auto">
+      <div className="site-container">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -42,7 +42,7 @@ export default async function VolunteeringPage({ params }: PageParams) {
         </motion.h1>
       </div>
 
-      <div className="container px-4 xl:px-[40px] mx-auto">
+      <div className="site-container">
         <HelpSection />
       </div>
       <WhatVolunteerGet />

@@ -17,7 +17,7 @@ const WhatVolunteerGetMobile = ({
 }) => {
   return (
     <div className="relative lg:hidden">
-      <section className="relative container pb-[89px] mx-auto px-4 xl:px-[40px]">
+      <section className="relative site-container pb-[89px]">
         <div className="absolute z-10 bottom-0 left-1/2 -translate-x-1/2 w-[540px] h-[267px]">
           <SafeImage
             src="/images/volounteering/animals.webp"

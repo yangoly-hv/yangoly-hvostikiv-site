@@ -11,7 +11,7 @@ const WhatChangesThanksToUs = async () => {
     <DecoratedBenefitsPanel
       title={title}
       sectionClassName="pt-[120px] pb-[138px] lg:pt-[92px] lg:pb-[217px]"
-      containerClassName="relative container mx-auto px-[16px] lg:px-[40px]"
+      containerClassName="relative site-container"
       animalClassName="absolute z-10 bottom-[-18px] left-1/2 h-[216px] w-[530px] -translate-x-1/2 md:bottom-[-107px] md:h-[340px] md:w-[700px] lg:right-[-22px] lg:left-auto lg:h-[458px] lg:w-[900px] lg:translate-x-0"
       animalSrc="/images/home/whatChanges/animals.webp"
       titleClassName="mb-[34px] font-arial text-[24px] uppercase leading-[130%] text-black md:text-center xl:text-[32px] xl:font-black xl:leading-[140%]"

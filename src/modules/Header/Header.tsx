@@ -33,7 +33,9 @@ const Header = ({ socials = [] }: HeaderProps) => {
 
   return (
     <header className="fixed left-0 right-0 top-0 z-50 py-2 lg:py-3">
-      <div className="relative z-10 mx-1 flex max-w-7xl items-center justify-between rounded-full px-3 py-2 sm:mx-2 sm:px-4 lg:mx-8 xl:mx-auto xl:w-[calc(100%-64px)] xl:px-6">
+      <div className="site-container">
+      {/* The pill reaches into the gutter so the logo and the menu button sit on the content edges. */}
+      <div className="relative z-10 -mx-3 flex items-center justify-between rounded-full px-3 py-2 sm:-mx-4 sm:px-4 xl:-mx-6 xl:px-6">
         <div
           className={`absolute inset-0 -z-10 rounded-full bg-[linear-gradient(90.95deg,rgba(231,231,231,0.8)_52.25%,rgba(255,255,255,0.8)_99.18%)] shadow-[inset_0px_4px_12.6px_0px_rgba(255,255,255,0.25)] backdrop-blur-[10px] transition-opacity duration-500 ease-out ${
             glass ? "opacity-100" : "opacity-0"
@@ -84,6 +86,7 @@ const Header = ({ socials = [] }: HeaderProps) => {
             <BurgerButtonIcon />
           </button>
         </div>
+      </div>
       </div>
       <BurgerMenu
         onClose={() => setIsMenuOpen(false)}

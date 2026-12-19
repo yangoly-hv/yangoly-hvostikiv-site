@@ -13,7 +13,7 @@ const PartnershipHeroDesk = async () => {
   const t = await getTranslations("Partnership");
 
   return (
-    <div className="container hidden lg:block px-[40px] mx-auto">
+    <div className="site-container hidden lg:block">
       <motion.div
         variants={containerVariants}
         initial="hidden"

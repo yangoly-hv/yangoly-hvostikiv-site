@@ -34,7 +34,7 @@ export default async function PublicOfferPage({ params }: PageParams) {
                     description: locale === "uk" ? "Умови публічної оферти про надання благодійної пожертви" : "Terms of the public offer for charitable donations",
                 })}
             />
-            <div className="container mx-auto px-4 xl:px-[40px]">
+            <div className="site-container">
                 <motion.h1
                     initial={{ opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}

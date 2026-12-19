@@ -3,7 +3,7 @@ import EventsSlider from "@/shared/components/EventsSlider/EventsSlider";
 import * as motion from "motion/react-client";
 const Hero = ({ images, title }: { title: string, images: string[] }) => {
   return (
-    <section className="container mx-auto px-4 xl:px-[40px] pt-[60px] xl:pt-[100px]">
+    <section className="site-container pt-[60px] xl:pt-[100px]">
       <motion.div
         initial="hidden"
         whileInView="visible"
