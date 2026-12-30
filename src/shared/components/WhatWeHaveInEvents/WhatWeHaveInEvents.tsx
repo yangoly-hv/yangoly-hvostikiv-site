@@ -8,7 +8,7 @@ const WhatWeHaveInEvents = async () => {
   const list = (await t.raw("list")) as IWhatWeHaveItem[];
 
   return (
-    <section className="container px-4 xl:px-[160px] mx-auto py-[100px] lg:py-[120px]">
+    <section className="site-container py-[100px] lg:py-[120px]">
       <motion.h2
         initial="hidden"
         whileInView="visible"

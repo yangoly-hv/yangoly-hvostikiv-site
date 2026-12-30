@@ -131,6 +131,8 @@ export interface ICheckBoxProps
   label: ReactNode;
   onChange: (checked: boolean) => void;
   error?: boolean;
+  /** Overrides the label text size (default 18px). */
+  labelClassName?: string;
 }
 
 export interface CheckboxIconProps extends React.SVGProps<SVGSVGElement> {

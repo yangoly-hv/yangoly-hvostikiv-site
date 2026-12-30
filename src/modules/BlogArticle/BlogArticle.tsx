@@ -20,7 +20,7 @@ export default function BlogArticle({
   const readingTime = 1;
 
   return (
-    <section className="text-dark mx-auto container pt-[60px] xl:pt-12 pb-[100px] xl:pb-[148px] px-4 xl:px-10">
+    <section className="text-dark site-container pt-[60px] xl:pt-12 pb-[100px] xl:pb-[148px]">
       <BlogArticleHero
         title={title}
         description={description}

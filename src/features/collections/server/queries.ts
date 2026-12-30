@@ -16,6 +16,7 @@ export const activeCollectionsQuery = `
     image{asset, crop, hotspot, alt, "url": asset->url},
     amount,
     amountCollected,
+    amountCollectedOnSite,
     monobankJarUrl,
     monobankLongJarId,
     endDate

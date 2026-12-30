@@ -25,7 +25,7 @@ export default async function CollectionsSection({ lang }: { lang: AppLocale }) 
   const visible = collections.slice(0, HOME_LIMIT);
 
   return (
-    <section id="fundraisers" className="relative scroll-mt-[96px] overflow-hidden pb-[56px] pt-[56px] md:pt-[88px] xl:pb-[100px] xl:pt-[120px]">
+    <section id="fundraisers" className="section-y relative scroll-mt-[96px] overflow-hidden">
       <div
         aria-hidden
         className="pointer-events-none absolute left-[-140px] top-[120px] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(255,214,153,0.55),transparent_65%)] blur-2xl"
@@ -34,7 +34,7 @@ export default async function CollectionsSection({ lang }: { lang: AppLocale }) 
         aria-hidden
         className="pointer-events-none absolute bottom-[40px] right-[-120px] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(112,148,128,0.3),transparent_65%)] blur-2xl"
       />
-      <div className="container relative mx-auto px-4 xl:px-10">
+      <div className="site-container relative">
         <AnimatedWrapper
           as="h2"
           animation={fadeInAnimation({ y: 30 })}

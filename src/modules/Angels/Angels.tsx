@@ -17,7 +17,7 @@ export default async function Angels({
     const data = await getTopDonorBoard(lang);
     if(!data.length) return null;
   return (
-    <section className="mb-[100px] xl:mb-[120px]" {...props}>
+    <section className="section-y" {...props}>
       <AngelsMob donors={data} title={title} />
       <AngelsDesk donors={data} withCircle={withCircle} title={title} />
     </section>

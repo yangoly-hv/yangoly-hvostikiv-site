@@ -13,6 +13,8 @@ export type DonateOrder = {
   isAnonymous?: boolean; comment?: string; wantNotifications?: boolean; paymentStatus?: PaymentStatus;
   paymentType?: DonationSchedule; initialPaymentOccurrenceId?: string;
   providerTransactionStatus?: string; lastProviderProcessingDate?: number; lastProviderProcessingAt?: string;
+  quantity?: number; donorPhotoAssetId?: string; inputAmount?: number; inputCurrency?: string;
+  donorEmailEncrypted?: { algorithm: "aes-256-gcm"; keyVersion: 1; iv: string; authTag: string; ciphertext: string };
 };
 
 export type PaymentOccurrence = {

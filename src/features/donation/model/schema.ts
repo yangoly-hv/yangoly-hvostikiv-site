@@ -1,6 +1,6 @@
 import * as z from "zod/mini";
 
-import { donationSchedules } from "./purpose";
+import { donationCurrencies, donationPurposes, donationSchedules, purposesWithTarget } from "./purpose";
 
 export const donationAmountSchema = z
   .number("Enter a valid amount")
@@ -61,21 +61,46 @@ export const createDonationFormSchema = () =>
     ),
   );
 
-export const createCheckoutRequestSchema = z.extend(donationDraftSchema, {
-  donationPurpose: z.enum(["tail-one-time", "tail-guardianship"]),
-  donationTargetId: z.pipe(
+const optionalTrimmed = (max: number) =>
+  z.pipe(
     z.optional(z.string()),
     z.pipe(
       z.transform<string | undefined, string | undefined>((value) => value?.trim() || undefined),
-      z.optional(z.string().check(z.maxLength(128))),
+      z.optional(z.string().check(z.maxLength(max))),
+    ),
+  );
+
+export const donorEmailSchema = z.pipe(
+  z.optional(z.string()),
+  z.pipe(
+    z.transform<string | undefined, string | undefined>((value) => value?.trim().toLowerCase() || undefined),
+    z.optional(
+      z.string().check(
+        z.maxLength(254),
+        z.refine((value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value), "Enter a valid email"),
+      ),
     ),
   ),
-  donationItemDescription: z.pipe(
-    z.optional(z.string()),
-    z.pipe(
-      z.transform<string | undefined, string | undefined>((value) => value?.trim() || undefined),
-      z.optional(z.string().check(z.maxLength(200))),
-    ),
+);
+
+/** A Sanity image asset id created by /api/donor-photo. */
+export const donorPhotoAssetIdSchema = z.optional(
+  z.string().check(z.regex(/^image-[a-f0-9]{20,64}-\d{1,5}x\d{1,5}-(jpg|png|webp)$/)),
+);
+
+export const createCheckoutRequestSchema = z.extend(donationDraftSchema, {
+  donationPurpose: z.enum(donationPurposes),
+  donationTargetId: optionalTrimmed(128),
+  donationItemDescription: optionalTrimmed(200),
+  email: donorEmailSchema,
+  donorPhotoAssetId: donorPhotoAssetIdSchema,
+  currency: z.pipe(
+    z.optional(z.enum(donationCurrencies)),
+    z.transform((value) => value ?? "UAH"),
+  ),
+  quantity: z.pipe(
+    z.optional(z.number().check(z.refine((value) => Number.isInteger(value) && value >= 1 && value <= 50))),
+    z.transform((value) => value ?? 1),
   ),
   returnPath: z.optional(z.string()),
 }).check(
@@ -84,7 +109,9 @@ export const createCheckoutRequestSchema = z.extend(donationDraftSchema, {
     "Agreement is required",
   ),
   z.refine(
-    (values) => Boolean(values.donationTargetId),
+    (values) =>
+      !(purposesWithTarget as readonly string[]).includes(values.donationPurpose) ||
+      Boolean(values.donationTargetId),
     "A donation target is required for this purpose",
   ),
   z.refine(
@@ -92,6 +119,7 @@ export const createCheckoutRequestSchema = z.extend(donationDraftSchema, {
       if (values.donationPurpose === "tail-guardianship") {
         return values.donationSchedule === "monthly";
       }
+      if (values.donationPurpose === "foundation") return true;
       return values.donationSchedule === "oneTime";
     },
     "The donation schedule is not supported for this purpose",
@@ -99,6 +127,10 @@ export const createCheckoutRequestSchema = z.extend(donationDraftSchema, {
   z.refine(
     (values) => values.donationSchedule !== "monthly" || values.isRecurringAgreed,
     "Recurring payment agreement is required",
+  ),
+  z.refine(
+    (values) => values.currency === "UAH" || values.donationPurpose === "foundation" || values.donationPurpose === "collection",
+    "Only foundation and fundraiser amounts can be typed in a foreign currency",
   ),
 );
 

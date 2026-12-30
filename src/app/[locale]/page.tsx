@@ -10,6 +10,7 @@ import Contacts from "@/modules/Contacts/Contacts";
 import Hero from "@/modules/Hero/Hero";
 import CollectionsSection from "@/modules/Collections/CollectionsSection";
 import WorkResults from "@/modules/WorkResults/WorkResults";
+import GiftsHomeSection from "@/modules/Gifts/GiftsHomeSection";
 import { PageParams } from "@/shared/types";
 import { setRequestLocale } from "next-intl/server";
 import JsonLd from "@/shared/components/JsonLd";
@@ -25,6 +26,7 @@ export default async function Home({ params }: PageParams) {
       <Hero />
       <WorkResults />
       <CollectionsSection lang={locale} />
+      <GiftsHomeSection locale={locale} />
       <Angels />
 
       <ChangeLife />

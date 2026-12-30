@@ -16,7 +16,7 @@ const PartnershipBenefitsForYou = async () => {
     <DecoratedBenefitsPanel
       title={title}
       sectionClassName="pt-[120px] pb-[138px] lg:pt-0 lg:pb-[120px]"
-      containerClassName="relative container mx-auto bg-white px-[16px] pt-[40px] pb-[89px] lg:px-[40px] lg:pt-[90px] lg:pb-[195px]"
+      containerClassName="relative site-container bg-white pt-[40px] pb-[89px] lg:pt-[90px] lg:pb-[195px]"
       animalClassName="absolute z-10 bottom-[26px] left-1/2 h-[314px] w-[540px] -translate-x-1/2 sm:bottom-[40px] md:right-[-88px] lg:bottom-[119px] lg:left-auto lg:translate-x-0 xl:h-[676px] xl:w-[900px]"
       animalSrc="/images/partners/animals.webp"
       titleClassName="mb-[34px] font-arial text-[24px] uppercase leading-[130%] text-black xl:text-[32px] xl:font-black xl:leading-[140%]"

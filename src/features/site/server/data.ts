@@ -10,16 +10,26 @@ import {
   type SocialLink,
 } from "@/shared/lib/socialLinks";
 import { parseShowTopDonors } from "../model/showTopDonors";
+import { parseRequisites, type Requisites, type RequisitesFields } from "../model/requisites";
+
+const isCatalogPreview = () =>
+  process.env.NODE_ENV === "development" || process.env.VERCEL_ENV === "preview";
 
 type SiteSettingsFields = SiteSettingsSocialFields & {
   monobankJarUrl?: string | null;
   showTopDonors?: boolean | null;
+  showGiftsCatalog?: boolean | null;
+  boardThresholdUsd?: number | null;
+  requisites?: RequisitesFields | null;
 };
 
 type SiteSettings = {
   socials: SocialLink[];
   oneTimeDonationJarUrl: string | null;
   showTopDonors: boolean;
+  showGiftsCatalog: boolean;
+  boardThresholdUsd: number;
+  requisites: Requisites;
 };
 
 const siteSettingsQuery = `
@@ -30,7 +40,10 @@ const siteSettingsQuery = `
     telegram,
     youtube,
     monobankJarUrl,
-    showTopDonors
+    showTopDonors,
+    showGiftsCatalog,
+    boardThresholdUsd,
+    requisites
   }
 `;
 
@@ -45,8 +58,17 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
     socials: filterSocialLinks(settings),
     oneTimeDonationJarUrl: parseMonobankJarUrl(settings?.monobankJarUrl),
     showTopDonors: parseShowTopDonors(settings?.showTopDonors),
+    // Off until the fund publishes its catalog; previews and local dev always show it.
+    showGiftsCatalog: settings?.showGiftsCatalog === true || isCatalogPreview(),
+    boardThresholdUsd:
+      typeof settings?.boardThresholdUsd === "number" && settings.boardThresholdUsd > 0
+        ? settings.boardThresholdUsd
+        : 100,
+    requisites: parseRequisites(settings?.requisites),
   };
 });
+
+export const getRequisites = cache(async (): Promise<Requisites> => (await getSiteSettings()).requisites);
 
 export const getSocialLinks = cache(async (): Promise<SocialLink[]> => {
   const { socials } = await getSiteSettings();

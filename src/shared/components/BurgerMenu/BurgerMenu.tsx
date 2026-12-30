@@ -13,6 +13,8 @@ interface IBurgerMenuopProps {
   isOpen: boolean;
   onClose: () => void;
   socials?: SocialLink[];
+  /** Menu links to leave out, e.g. "/gifts" while the catalog is switched off. */
+  hiddenHrefs?: readonly string[];
 }
 
 export const menuVariants: Variants = {
@@ -38,9 +40,9 @@ export const menuVariants: Variants = {
   },
 };
 
-const BurgerMenu = ({ isOpen, onClose, socials = [] }: IBurgerMenuopProps) => {
+const BurgerMenu = ({ isOpen, onClose, socials = [], hiddenHrefs = [] }: IBurgerMenuopProps) => {
   const t = useTranslations("Header");
-  const navigation = t.raw("navigation") as INavigationItem[];
+  const navigation = (t.raw("navigation") as INavigationItem[]).filter((item) => !hiddenHrefs.includes(item.href));
 
   return (
     <AnimatePresence>

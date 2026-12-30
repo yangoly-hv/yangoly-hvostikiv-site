@@ -47,7 +47,7 @@ export default function Report({ translation, report, locale }: ReportProps) {
   return (
     <section className="pt-[60px] xl:pt-12 pb-[100px] xl:pb-[148px]">
       {/* ================= TEXT BLOCK (container) ================= */}
-      <div className="mx-auto container px-4 xl:px-10">
+      <div className="site-container">
         <div className="lg:flex items-center justify-between gap-x-[141px] mb-[32px] lg:mb-[44px]">
           <div className="lg:w-[70.3%]">
             <motion.h2
@@ -80,7 +80,7 @@ export default function Report({ translation, report, locale }: ReportProps) {
       )}
 
       {/* ================= BOTTOM TEXT (container) ================= */}
-      <div className="mx-auto container px-4 xl:px-10">
+      <div className="site-container">
         <div className="text-[14px] lg:text-[18px] font-light leading-[130%]">
           {hasTabs && (
             <HelpTabs

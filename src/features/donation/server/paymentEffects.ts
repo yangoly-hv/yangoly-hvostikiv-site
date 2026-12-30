@@ -2,9 +2,10 @@ import "server-only";
 
 import type { DonateOrder, PaymentOccurrence, PaymentStatus } from "@/shared/types/payment";
 import { deliverDonationEmail } from "./donationEmail";
+import { applyGiftPurchase, notifyManager } from "./giftEffects";
 import { getPaymentsClient } from "@/shared/lib/sanity.payments";
 
-export const paymentEffectKinds = ["collection", "tail", "donator", "donation-email"] as const;
+export const paymentEffectKinds = ["collection", "tail", "donator", "donation-email", "gift", "telegram"] as const;
 export type PaymentEffectKind = (typeof paymentEffectKinds)[number];
 export type PaymentEffectStatus = "pending" | "processing" | "completed" | "failed";
 
@@ -78,6 +79,26 @@ export const getEffectsForPaymentStatus = (
       status: "pending",
     });
   }
+  if (order.donationPurpose === "gift" && order.donationTargetId && order.amountMinor !== undefined) {
+    effects.push({
+      _id: getPaymentEffectId("gift", occurrenceId, targetStatus),
+      kind: "gift",
+      orderReference: order.orderReference,
+      occurrenceId,
+      targetStatus,
+      status: "pending",
+    });
+  }
+  if (status === "approved" && order.origin !== "providerOnly") {
+    effects.push({
+      _id: getPaymentEffectId("telegram", occurrenceId, targetStatus),
+      kind: "telegram",
+      orderReference: order.orderReference,
+      occurrenceId,
+      targetStatus,
+      status: "pending",
+    });
+  }
   if (status === "approved" && order.donationEmailEnabled === true) {
     effects.push({
       _id: getPaymentEffectId("donation-email", occurrenceId, targetStatus),
@@ -121,7 +142,11 @@ const applyCollection = async (
   } else {
     return;
   }
-  transaction.patch(order.collectionId, { setIfMissing: { amountCollected: 0 }, inc: { amountCollected: isActive ? amount : -amount } });
+  // amountCollectedOnSite is added on top of the live Monobank jar balance on the site.
+  transaction.patch(order.collectionId, {
+    setIfMissing: { amountCollected: 0, amountCollectedOnSite: 0 },
+    inc: { amountCollected: isActive ? amount : -amount, amountCollectedOnSite: isActive ? amount : -amount },
+  });
   await transaction.commit();
   revalidateTag(sanityTags.collectionsList, { expire: 0 });
 };
@@ -214,8 +239,12 @@ const applyDonator = async (
   revalidateTag(sanityTags.donorsList, { expire: 0 });
 };
 
-const safeErrorCode = (error: unknown) =>
-  error instanceof Error && error.message.includes("RESEND") ? "EMAIL_PROVIDER_ERROR" : "EFFECT_DELIVERY_ERROR";
+const safeErrorCode = (error: unknown) => {
+  if (!(error instanceof Error)) return "EFFECT_DELIVERY_ERROR";
+  if (error.message.includes("RESEND")) return "EMAIL_PROVIDER_ERROR";
+  if (error.message.includes("TELEGRAM")) return "TELEGRAM_ERROR";
+  return "EFFECT_DELIVERY_ERROR";
+};
 
 export const processPaymentEffect = async (effect: PaymentEffect) => {
   const payments = getPaymentsClient();
@@ -227,7 +256,7 @@ export const processPaymentEffect = async (effect: PaymentEffect) => {
       "order": *[_type == "donateOrder" && orderReference == $orderReference][0]{
         _id, _rev, origin, orderReference, amountMinor, currency, collectionId, donationPurpose,
         donationTargetId, donationTargetName, donationItemDescription, donationEmailEnabled, donorFullName, isAnonymous, comment,
-        paymentType, paymentStatus
+        paymentType, paymentStatus, quantity, donorPhotoAssetId, inputAmount, inputCurrency, donorEmailEncrypted
       },
       "occurrence": *[_type == "paymentOccurrence" && occurrenceId == $occurrenceId][0]{
         _id, _rev, occurrenceId, orderReference, authCode, amountMinor, currency, paymentStatus,
@@ -246,6 +275,8 @@ export const processPaymentEffect = async (effect: PaymentEffect) => {
   if (effect.kind === "collection") await applyCollection(order, occurrence, effect.targetStatus);
   if (effect.kind === "tail") await applyTail(order, occurrence, effect.targetStatus);
   if (effect.kind === "donator") await applyDonator(order, occurrence, effect.targetStatus);
+  if (effect.kind === "gift") await applyGiftPurchase(order, occurrence, effect.targetStatus);
+  if (effect.kind === "telegram" && effect.targetStatus === "approved") await notifyManager(order, occurrence);
   if (effect.kind === "donation-email") {
     if (!occurrence.amountMinor || !occurrence.currency || !order.donationPurpose || !order.donationTargetName) {
       throw new Error("EMAIL_ORDER_DATA_INVALID");

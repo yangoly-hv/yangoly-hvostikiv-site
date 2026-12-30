@@ -20,7 +20,7 @@ export default async function AngelsDesk({
   const tr = await getTranslations("DonateModal");
 
   return (
-    <div className="hidden md:block container px-4 xl:px-10 mx-auto">
+    <div className="hidden md:block site-container">
       <div className="relative z-10 flex xl:gap-x-[38px] laptop:gap-x-[38px] desk:gap-x-[180px] px-[30px] pt-[56px] pb-6 bg-white rounded-[8px] overflow-hidden">
         <AnimatedWrapper
           animation={fadeInAnimation({ scale: 0.9, delay: 0.4 })}

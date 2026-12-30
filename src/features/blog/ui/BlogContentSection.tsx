@@ -21,7 +21,7 @@ export default function BlogContentSection({
 }: BlogContentSectionProps) {
   return (
     <section className="pb-[60px]">
-      <div className="container mx-auto px-4 xl:px-[40px]">
+      <div className="site-container">
         <motion.div
           initial="hidden"
           whileInView="visible"

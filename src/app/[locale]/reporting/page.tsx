@@ -4,6 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import Contacts from "@/modules/Contacts/Contacts";
 import Reporting from "@/modules/Reporting/Reporting";
 import { getAllReports } from "@/features/reports/server/data";
+import { getGiftReports } from "@/features/gifts/server/data";
+import GiftReportsSection from "@/features/gifts/ui/GiftReportsSection";
 import { formatReportDate } from "@/features/reports/model/formatReportDate";
 import type { PageParams } from "@/shared/types";
 import { getPageMetadata } from "@/shared/lib/metadata";
@@ -27,9 +29,10 @@ export default async function ReportingPage({ params, searchParams }: PageParams
   const query = await searchParams;
   setRequestLocale(locale);
 
-  const [reports, t] = await Promise.all([
+  const [reports, t, giftReports] = await Promise.all([
     getAllReports(locale),
     getTranslations({ locale }),
+    getGiftReports(),
   ]);
   const preparedReports = reports.map((report) => ({
     ...report,
@@ -61,6 +64,7 @@ export default async function ReportingPage({ params, searchParams }: PageParams
         lang={locale}
         page={query?.page}
       />
+      <GiftReportsSection reports={giftReports} locale={locale} />
       <Contacts />
     </>
   );

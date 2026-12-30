@@ -12,6 +12,8 @@ export type CollectionDocument = {
   image?: (SanityImage & { alt?: string }) | null;
   amount?: number | null;
   amountCollected?: number | null;
+  /** Paid on the site through WayForPay; added on top of a live Monobank jar balance. */
+  amountCollectedOnSite?: number | null;
   monobankJarUrl?: string | null;
   monobankLongJarId?: string | null;
   endDate?: string | null;
@@ -31,6 +33,8 @@ export type CollectionViewModel = {
   goal: number | null;
   /** Collected amount from Sanity (WayForPay/manual) when there is no live jar. */
   collected: number;
+  /** Paid on the site through WayForPay (part of `collected`). */
+  collectedOnSite: number;
   jarUrl: string | null;
   longJarId: string | null;
   /** YYYY-MM-DD, last day the fundraiser is shown. */

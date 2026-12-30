@@ -8,8 +8,8 @@ const ActivityDirections = async () => {
   const items = (await t.raw("items")) as string[];
 
   return (
-    <section className="pt-[20px] pb-[120px] lg:pt-[71px] lg:pb-[74px]">
-      <div className="container mx-auto px-[16px] lg:px-[40px]">
+    <section className="section-y">
+      <div className="site-container">
         <div className="relative bg-white rounded-[8px] px-[30px] xl:px-[68px] pt-[40px] pb-[54px] md:pt-20 lg:py-[32px]">
           <div className="absolute inset-0">
             <PawIcon className="absolute top-[17px] right-[12px] w-[143px] h-[143px] rotate-[120.38deg] text-orange opacity-30

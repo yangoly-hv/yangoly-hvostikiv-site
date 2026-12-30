@@ -40,7 +40,7 @@ export default async function AngelsMob({
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="container px-4 xl:px-10 mx-auto">
+        <div className="site-container">
           <AnimatedWrapper
             as="h2"
             animation={fadeInAnimation({ y: 30 })}
@@ -50,7 +50,7 @@ export default async function AngelsMob({
           </AnimatedWrapper>
         </div>
       </div>
-      <div className="flex flex-col gap-y-10 container px-4 xl:px-10 mx-auto">
+      <div className="flex flex-col gap-y-10 site-container">
         <AngelsBoard donors={donors} className="relative" />
         <Donate
             title={tr("fundraisingOneTimeTitle")}

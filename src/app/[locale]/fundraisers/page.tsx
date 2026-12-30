@@ -50,7 +50,7 @@ export default async function FundraisersPage({ params }: PageParams) {
           aria-hidden
           className="pointer-events-none absolute right-[-140px] top-[-60px] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(255,214,153,0.6),transparent_65%)] blur-2xl"
         />
-        <div className="container relative mx-auto px-4 xl:px-10">
+        <div className="site-container relative">
           <h1 className="mb-6 text-center font-arial text-[24px] uppercase leading-[125%] xl:mb-12 xl:text-[40px]">
             {labels.title}
           </h1>

@@ -30,7 +30,7 @@ export default function BlogGalleryBlock({ block }: Props) {
 
   return (
     <section className="pb-[60px]">
-      <div className="container mx-auto py-8 px-4 xl:px-[40px]">
+      <div className="site-container py-8">
         <Swiper
           spaceBetween={10}
           slidesPerView={1.1}

@@ -24,12 +24,13 @@ const  WorkResults = async () => {
   }));
 
   return (
-    <section className="relative z-10 flex justify-center items-center py-[40px] md:py-[48px] px-4 md:px-[32px] lg:px-[40px] xl:px-[80px] bg-green">
+    <section className="relative z-10 bg-green py-[40px] md:py-[48px]">
+      <div className="site-container flex items-center justify-center">
       <motion.ul
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
-        className="grid grid-cols-2 gap-x-4 gap-y-6 w-full max-w-[420px] md:max-w-none md:flex md:w-full md:items-center md:justify-between md:gap-4 xl:gap-[110px] xl:w-auto"
+        className="grid w-full max-w-[420px] grid-cols-2 gap-x-4 gap-y-6 md:flex md:max-w-none md:items-center md:justify-between md:gap-4 xl:gap-[48px]"
       >
         {results.map((item, index) => (
           <motion.li
@@ -55,6 +56,7 @@ const  WorkResults = async () => {
           </motion.li>
         ))}
       </motion.ul>
+      </div>
     </section>
   );
 };

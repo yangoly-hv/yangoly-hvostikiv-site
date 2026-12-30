@@ -185,6 +185,29 @@ describe("processPaymentEffect tail", () => {
     expect(mocks.revalidateTag).toHaveBeenCalledWith("tail:luna", { expire: 0 });
   });
 
+  it("effects: adds on-site fundraiser money to amountCollectedOnSite for the live jar progress", async () => {
+    mocks.paymentsFetch.mockResolvedValue({
+      order: { ...baseOrder, donationPurpose: "collection", collectionId: "collection.main", donationTargetId: "collection.main" },
+      occurrence: baseOccurrence,
+    });
+    mocks.legacyFetch.mockResolvedValueOnce(null);
+
+    await processPaymentEffect({
+      _id: getPaymentEffectId("collection", occurrenceId, "approved"),
+      kind: "collection",
+      orderReference,
+      occurrenceId,
+      targetStatus: "approved",
+      status: "processing",
+    });
+
+    expect(mocks.legacyTransactionPatch).toHaveBeenCalledWith("collection.main", {
+      setIfMissing: { amountCollected: 0, amountCollectedOnSite: 0 },
+      inc: { amountCollected: 500, amountCollectedOnSite: 500 },
+    });
+    expect(mocks.revalidateTag).toHaveBeenCalledWith("collections:list", { expire: 0 });
+  });
+
   it("does not credit an already active tail contribution twice", async () => {
     mocks.paymentsFetch.mockResolvedValue({
       order: baseOrder,

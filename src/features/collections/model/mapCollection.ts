@@ -59,6 +59,7 @@ export const mapCollection = (
     imageAlt: doc.image?.alt?.trim() || title,
     goal: toAmount(doc.amount),
     collected: toAmount(doc.amountCollected) ?? 0,
+    collectedOnSite: toAmount(doc.amountCollectedOnSite) ?? 0,
     jarUrl: parseMonobankJarUrl(doc.monobankJarUrl),
     longJarId,
     endDate: doc.endDate ?? null,

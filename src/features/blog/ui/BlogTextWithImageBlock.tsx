@@ -22,7 +22,7 @@ export default function BlogTextWithImageBlock({ block }: Props) {
   return (
     <section className="pb-[60px]">
       <div
-        className={`container mx-auto px-4 xl:px-[40px] flex flex-col items-center gap-[60px] gap-x-[74px] md:grid md:grid-cols-[minmax(0,522px)_minmax(0,836px)] md:items-stretch ${
+        className={`site-container flex flex-col items-center gap-[60px] gap-x-[74px] md:grid md:grid-cols-[minmax(0,522px)_minmax(0,836px)] md:items-stretch ${
           imageFirst ? "flex-col-reverse" : ""
         }`}
       >

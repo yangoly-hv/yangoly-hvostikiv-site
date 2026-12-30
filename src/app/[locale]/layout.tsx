@@ -13,9 +13,12 @@ import { getPageMetadata } from "@/shared/lib/metadata";
 import { getOrganizationSchema } from "@/shared/lib/structuredData";
 import JsonLd from "@/shared/components/JsonLd";
 import GoogleTagManager from "@/shared/components/GoogleTagManager/GoogleTagManager";
+import Clarity from "@/shared/components/Clarity/Clarity";
+import { CheckoutRatesProvider } from "@/providers/CheckoutRatesProvider";
+import { getExchangeRates } from "@/shared/lib/exchangeRates.server";
 import MetaPixel from "@/shared/components/MetaPixel/MetaPixel";
 import MotionProvider from "@/shared/ui/MotionProvider";
-import { getOneTimeDonationJarUrl, getSocialLinks } from "@/features/site/server/data";
+import { getOneTimeDonationJarUrl, getSiteSettings, getSocialLinks } from "@/features/site/server/data";
 import { OneTimeDonationJarProvider } from "@/providers/OneTimeDonationJarProvider";
 import "../globals.css";
 
@@ -51,10 +54,13 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
   const messages = await getMessages();
-  const [socials, oneTimeDonationJarUrl] = await Promise.all([
+  const [socials, oneTimeDonationJarUrl, rates, siteSettings] = await Promise.all([
     getSocialLinks(),
     getOneTimeDonationJarUrl(),
+    getExchangeRates(),
+    getSiteSettings(),
   ]);
+  const hiddenHrefs = siteSettings.showGiftsCatalog ? [] : ["/gifts"];
   const clientMessages = {
     Header: messages.Header,
     Filters: messages.Filters,
@@ -64,6 +70,8 @@ export default async function LocaleLayout({
     ThankYouModal: messages.ThankYouModal,
     PaymentReturn: messages.PaymentReturn,
     CheckoutError: messages.CheckoutError,
+    Checkout: messages.Checkout,
+    Gifts: messages.Gifts,
     KeepingModal: messages.KeepingModal,
   };
 
@@ -72,6 +80,7 @@ export default async function LocaleLayout({
       <body>
         <MetaPixel />
         <GoogleTagManager />
+        <Clarity />
         <JsonLd
           data={getOrganizationSchema(
             locale,
@@ -82,16 +91,18 @@ export default async function LocaleLayout({
           <MotionProvider>
             <ModalProvider>
               <OneTimeDonationJarProvider url={oneTimeDonationJarUrl}>
+              <CheckoutRatesProvider rates={{ USD: rates.USD, EUR: rates.EUR }}>
                 <div className="flex flex-col min-h-screen">
-                  <Header socials={socials} />
+                  <Header socials={socials} hiddenHrefs={hiddenHrefs} />
                   <PaymentReturnClient />
                   <main
                     className={`${raleway.variable} bg-orange-bg flex-1 w-full overflow-x-hidden font-raleway pt-[72px] lg:pt-[80px] 2xl:pt-[88px]`}
                   >
                     {children}
                   </main>
-                  <Footer socials={socials} />
+                  <Footer socials={socials} hiddenHrefs={hiddenHrefs} requisites={siteSettings.requisites} />
                 </div>
+              </CheckoutRatesProvider>
               </OneTimeDonationJarProvider>
             </ModalProvider>
             <div id="modal-root" />

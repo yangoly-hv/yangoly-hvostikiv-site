@@ -29,13 +29,14 @@ const socialNames: Record<SocialNetwork, string> = {
 type SocialsListProps = {
   links: SocialLink[];
   iconClass?: string;
+  align?: "center" | "start";
 };
 
-const SocialsList = ({ links, iconClass = "text-orange" }: SocialsListProps) => {
+const SocialsList = ({ links, iconClass = "text-orange", align = "center" }: SocialsListProps) => {
   if (links.length === 0) return null;
 
   return (
-    <ul className="flex items-center justify-center gap-4">
+    <ul className={`flex items-center gap-4 ${align === "start" ? "justify-start" : "justify-center"}`}>
       {links.map((item) => {
         const Icon = socialIcons[item.network];
         return (

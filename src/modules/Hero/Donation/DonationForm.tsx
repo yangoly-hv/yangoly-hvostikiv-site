@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 
-import Button from "@/shared/components/Button/Button";
+import { Link } from "@/i18n/navigation";
 import {onceImages} from "@/modules/Hero/Donation/donationIcons";
-import { useOneTimeDonationJarUrl } from "@/providers/OneTimeDonationJarProvider";
 import SafeImage from "@/shared/components/SafeImage/SafeImage";
-import { trackMonoDonateClick } from "@/shared/lib/metaPixel";
+import { trackFunnelStep } from "@/shared/lib/analytics";
+import { cn } from "@/shared/utils";
 
 const onceValues = [100, 200, 600, 1500] as const;
 
@@ -43,10 +43,6 @@ function AmountIllustration({ value }: { value: (typeof onceValues)[number] }) {
 function TabPill({ label }: { label: string }) {
     return (
         <span className="inline-flex items-center gap-[10px] rounded-full border border-white/25 bg-green/85 px-[20px] py-[9px] text-[15px] font-semibold text-white shadow-[0_8px_24px_-10px_rgba(76,123,103,0.9),inset_0_1px_0_rgba(255,255,255,0.35)] xl:text-[14px]">
-            <span aria-hidden="true" className="relative flex h-[8px] w-[8px]">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/70 motion-reduce:hidden" />
-                <span className="relative inline-flex h-[8px] w-[8px] rounded-full bg-white" />
-            </span>
             {label}
         </span>
     );
@@ -60,8 +56,8 @@ const FOLD_SCROLL_Y = 6;
 
 export default function DonationForm() {
     const t = useTranslations('DonationForm');
-    const jarUrl = useOneTimeDonationJarUrl();
     const [open, setOpen] = useState(false);
+    const [selected, setSelected] = useState<(typeof onceValues)[number]>(onceValues[1]);
     const manualOpen = useRef(false);
 
     useEffect(() => {
@@ -129,24 +125,29 @@ export default function DonationForm() {
                 </p>
                 <div className="mt-[22px] grid grid-cols-1 gap-[12px] sm:grid-cols-2 xl:gap-[13px]">
                     {onceValues.map((value) => (
-                        <div
+                        <button
+                            type="button"
                             key={value}
-                            className="liquid-glass-chip flex min-w-0 items-center gap-[14px] rounded-[16px] px-[14px] py-[10px] text-left lg:gap-[15px] xl:min-h-[72px]"
+                            aria-pressed={selected === value}
+                            onClick={() => setSelected(value)}
+                            className={cn(
+                                "liquid-glass-chip flex min-w-0 items-center gap-[14px] rounded-[16px] px-[14px] py-[10px] text-left outline-offset-2 transition-shadow lg:gap-[15px] xl:min-h-[72px]",
+                                selected === value && "ring-2 ring-white/90",
+                            )}
                         >
                             <AmountIllustration value={value} />
-                        </div>
+                        </button>
                     ))}
                 </div>
-                {jarUrl ? (
-                    <div className="mt-[24px] pb-[4px]">
-                        <Button
-                            text={t('submit')}
-                            href={jarUrl}
-                            onClick={trackMonoDonateClick}
-                            className="w-full rounded-[24px] shadow-[0_14px_36px_-10px_rgba(76,123,103,0.95)] hover:shadow-[0_16px_44px_-8px_rgba(76,123,103,1)] xl:h-[53px] lg:text-[14px]"
-                        />
-                    </div>
-                ) : null}
+                <div className="mt-[24px] pb-[4px]">
+                    <Link
+                        href={{ pathname: "/donate", query: { amount: selected } }}
+                        onClick={() => trackFunnelStep("donate_cta_click", { value: selected })}
+                        className="inline-flex w-full items-center justify-center rounded-[24px] bg-green px-6 py-3 text-center text-[14px] font-bold uppercase leading-[110%] text-white shadow-[0_14px_36px_-10px_rgba(76,123,103,0.95)] transition-all duration-300 hover:shadow-[0_16px_44px_-8px_rgba(76,123,103,1)] hover:brightness-125 active:scale-95 xl:h-[53px]"
+                    >
+                        {t('submit')}
+                    </Link>
+                </div>
                 </div>
                 </div>
             </div>

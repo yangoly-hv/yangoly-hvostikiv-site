@@ -7,6 +7,8 @@ import { PageParams } from "@/shared/types";
 import { getPageMetadata } from "@/shared/lib/metadata";
 import { getWebPageSchema } from "@/shared/lib/structuredData";
 import JsonLd from "@/shared/components/JsonLd";
+import { getSiteSettings } from "@/features/site/server/data";
+import RequisitesList from "@/features/site/ui/RequisitesList";
 
 /* =======================
    METADATA
@@ -23,6 +25,7 @@ export async function generateMetadata({
 export default async function PublicOfferPage({ params }: PageParams) {
     const { locale } = await params;
     setRequestLocale(locale);
+    const { requisites } = await getSiteSettings();
 
     return (
         <>
@@ -34,7 +37,7 @@ export default async function PublicOfferPage({ params }: PageParams) {
                     description: locale === "uk" ? "Умови публічної оферти про надання благодійної пожертви" : "Terms of the public offer for charitable donations",
                 })}
             />
-            <div className="container mx-auto px-4 xl:px-[40px]">
+            <div className="site-container">
                 <motion.h1
                     initial={{ opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -49,6 +52,10 @@ export default async function PublicOfferPage({ params }: PageParams) {
 
                 <div className="mx-auto max-w-[900px] pb-[120px]">
                     <OfferDocument locale={(locale as "uk" | "en") === "uk" ? "uk" : "en"} />
+                    <h2 className="mb-4 mt-10 text-[20px] font-semibold uppercase tracking-wide">
+                        {locale === "uk" ? "Реквізити Фонду" : "Foundation details"}
+                    </h2>
+                    <RequisitesList requisites={requisites} locale={locale} />
                 </div>
             </div>
         </>
@@ -370,6 +377,12 @@ const UA_LINES = [
     "Використання благодійних пожертв здійснюється відповідно до цілей, визначених Статутом Фонду та чинним законодавством України.",
     "Фонд використовує Благодійні пожертви відповідно до своєї статутної діяльності та програм Фонду. Отримані Фондом Благодійні пожертви можуть бути повернені Благодійнику виключно у випадках, передбачених законодавством України та цим Договором.",
     "У тому випадку, якщо проект, на який Фонд здійснював збір Благодійних пожертв, не буде реалізовано, Фонд змінює напрям використання пожертви шляхом передачі таких коштів на інший проект, в межах статутної діяльності Фонду.",
+    "ЦІЛЬОВІ ПОЖЕРТВИ ЧЕРЕЗ КАТАЛОГ ПОДАРУНКІВ",
+    "Каталог подарунків на сайті https://angelsua.org/uk/gifts є способом визначити напрям використання Благодійної пожертви. Позиції каталогу (корм, лікування, облаштування вольєрів, засоби догляду тощо) описують потреби Фонду та підопічних тварин і не є товарами, що продаються.",
+    "Натискаючи «Купити» та здійснюючи оплату, Благодійник надає Фонду цільову Благодійну пожертву у розмірі вказаної суми. Між Благодійником і Фондом не виникає відносин купівлі-продажу, Фонд не передає Благодійнику жодних товарів, робіт чи послуг.",
+    "Фонд самостійно здійснює закупівлю, як правило одним замовленням за двотижневий період, і публікує фотозвіт та звіт про використання коштів на сайті.",
+    "Якщо закупівля обраної позиції стала неможливою або недоцільною (зміна ціни, відсутність у продажу, зміна потреб тварин), Фонд спрямовує пожертву на найближчу за призначенням потребу в межах статутної діяльності та зазначає це у звіті.",
+    "Ім’я, коментар і фотографія, які Благодійник за власним бажанням вказав під час оплати, можуть бути опубліковані на сторінці «Дошка подяки». Благодійник може обрати анонімну пожертву або звернутися до Фонду на адресу angelsuaorg@gmail.com з проханням прибрати опубліковані дані.",
     "ВІДПОВІДАЛЬНІСТЬ ФОНДУ",
     "Фонд несе відповідальність за порушення умов цього Договору та використання Благодійних пожертв всупереч порядку, передбаченому Статутом Фонду та законодавством України, відповідно до чинного законодавства України.",
     "ПОРЯДОК ЗАГАЛЬНОГО ДОСТУПУ ДО ІНФОРМАЦІЇ ФОНДУ",
@@ -440,6 +453,12 @@ const EN_LINES = [
     "Charitable donations are used in accordance with the purposes defined by the Foundation’s Charter and the current legislation of Ukraine.",
     "The Foundation uses charitable donations in accordance with its statutory activities and the Foundation’s programs. Charitable donations received by the Foundation may be returned to the Donor only in cases provided for by the legislation of Ukraine and this Agreement.",
     "If the project for which the Foundation raised charitable donations is not implemented, the Foundation changes the intended use of the donation by transferring such funds to another project within the Foundation’s statutory activities.",
+    "TARGETED DONATIONS THROUGH THE GIFT CATALOG",
+    "The gift catalog at https://angelsua.org/en/gifts is a way to set the intended use of a Charitable Donation. Catalog items (food, treatment, enclosures, care supplies, etc.) describe the needs of the Foundation and its animals and are not goods for sale.",
+    "By pressing “Buy” and paying, the Donor makes a targeted Charitable Donation to the Foundation in the stated amount. No sale relationship arises between the Donor and the Foundation, and the Foundation does not transfer any goods, works or services to the Donor.",
+    "The Foundation makes the purchase itself, as a rule in one order per two-week period, and publishes a photo report and a report on the use of funds on the website.",
+    "If buying the chosen item becomes impossible or impractical (a price change, the item is unavailable, the animals’ needs change), the Foundation directs the donation to the closest need within its statutory activities and states this in the report.",
+    "The name, comment and photo the Donor chose to give when paying may be published on the “Thank-you board” page. The Donor may donate anonymously or ask the Foundation at angelsuaorg@gmail.com to remove published details.",
     "FOUNDATION LIABILITY",
     "The Foundation is liable for violation of the terms of this Agreement and for the use of charitable donations contrary to the procedure provided for by the Foundation’s Charter and the legislation of Ukraine, in accordance with the current legislation of Ukraine.",
     "PROCEDURE FOR PUBLIC ACCESS TO FOUNDATION INFORMATION",

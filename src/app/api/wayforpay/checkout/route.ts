@@ -5,11 +5,13 @@ import { NextResponse } from "next/server";
 import { createCheckoutRequestSchema } from "@/features/donation/model/schema";
 import type { DonationPurpose } from "@/features/donation/model/purpose";
 import {
+  encryptJson,
   getDonateOrderDocumentId,
   getNextMonthlyPaymentDate,
   moneyToMinor,
 } from "@/features/donation/server/wayforpay";
 import { getRequiredEnv } from "@/shared/lib/env.server";
+import { getExchangeRates, toUah } from "@/shared/lib/exchangeRates.server";
 import legacyClient from "@/shared/lib/sanity";
 import { getPaymentsClient } from "@/shared/lib/sanity.payments";
 
@@ -24,12 +26,39 @@ const tailQuery = `*[_type == "tail" && _id == $targetId][0]{
   keeping_price
 }`;
 
+const collectionQuery = `*[_type == "collection" && _id == $targetId && isActive != false][0]{
+  _id,
+  "name": coalesce(title.uk, title.en)
+}`;
+
+const giftQuery = `*[_type == "gift" && _id == $targetId && isActive != false][0]{
+  _id,
+  "name": coalesce(title.uk, title.en),
+  priceUah,
+  allowCustomAmount,
+  minAmountUah
+}`;
+
+const FOUNDATION_TARGET_NAME = "Підтримка роботи фонду";
+const MAX_AMOUNT_UAH = 1_000_000;
+
 type DonationTargetDocument = { _id: string; name?: string; keeping_price?: number };
+type GiftDocument = {
+  _id: string;
+  name?: string;
+  priceUah?: number;
+  allowCustomAmount?: boolean;
+  minAmountUah?: number;
+};
 type ResolvedDonationTarget = {
   donationTargetId?: string;
   donationTargetName: string;
+  collectionId?: string;
   guardianshipAmount?: number;
+  gift?: { priceUah?: number; allowCustomAmount: boolean; minAmountUah: number };
 };
+
+class AmountMismatchError extends Error {}
 
 const resolveTargetName = (name: unknown) =>
   typeof name === "string" ? name.trim() : "";
@@ -71,9 +100,33 @@ const resolveDonationTarget = async ({
   purpose: DonationPurpose;
   targetId?: string;
 }): Promise<ResolvedDonationTarget | null> => {
-  // Foundation and collection WayForPay checkout is paused; those CTAs use Mono jars.
-  if (purpose !== "tail-one-time" && purpose !== "tail-guardianship") {
-    return null;
+  if (purpose === "foundation") {
+    return { donationTargetName: FOUNDATION_TARGET_NAME };
+  }
+
+  if (purpose === "collection") {
+    const collection = await legacyClient.fetch<DonationTargetDocument | null>(collectionQuery, { targetId });
+    const donationTargetName = resolveTargetName(collection?.name);
+    if (!collection || !donationTargetName) return null;
+    return { donationTargetId: collection._id, donationTargetName, collectionId: collection._id };
+  }
+
+  if (purpose === "gift") {
+    const gift = await legacyClient.fetch<GiftDocument | null>(giftQuery, { targetId });
+    const donationTargetName = resolveTargetName(gift?.name);
+    if (!gift || !donationTargetName) return null;
+    const allowCustomAmount = gift.allowCustomAmount === true;
+    const priceUah = typeof gift.priceUah === "number" && gift.priceUah > 0 ? gift.priceUah : undefined;
+    if (!allowCustomAmount && !priceUah) return null;
+    return {
+      donationTargetId: gift._id,
+      donationTargetName,
+      gift: {
+        priceUah,
+        allowCustomAmount,
+        minAmountUah: typeof gift.minAmountUah === "number" && gift.minAmountUah > 0 ? gift.minAmountUah : 1,
+      },
+    };
   }
 
   const target = await legacyClient.fetch<DonationTargetDocument | null>(tailQuery, { targetId });
@@ -123,6 +176,10 @@ export async function POST(request: Request) {
       donationSchedule,
       isRecurringAgreed,
       returnPath,
+      email,
+      donorPhotoAssetId,
+      currency: inputCurrency,
+      quantity,
     } = parsedBody.data;
     const donationTarget = await resolveDonationTarget({
       purpose: donationPurpose,
@@ -142,13 +199,37 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: "Guardianship amount changed" }, { status: 409 });
       }
     }
+
+    // The charge is always in UAH; an amount typed in $ or € is converted at the NBU rate.
+    const rates = inputCurrency === "UAH" ? null : await getExchangeRates();
+    const chargeAmount = rates ? toUah(amount, inputCurrency, rates) : amount;
+    if (chargeAmount < 1 || chargeAmount > MAX_AMOUNT_UAH) {
+      return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+    }
+    if (donationTarget.gift) {
+      const { priceUah, allowCustomAmount, minAmountUah } = donationTarget.gift;
+      const expected = allowCustomAmount ? null : (priceUah ?? 0) * quantity;
+      if (
+        (expected !== null && moneyToMinor(expected) !== moneyToMinor(chargeAmount)) ||
+        (expected === null && chargeAmount < minAmountUah)
+      ) {
+        throw new AmountMismatchError();
+      }
+    }
+    const encryptionKey = process.env.PAYMENTS_ENCRYPTION_KEY;
+    const donorEmailEncrypted = email && encryptionKey ? encryptJson(email, encryptionKey) : undefined;
+    const language = getSafeReturnPath(returnPath).startsWith("/en") ? "EN" : "UA";
     const orderReference = `DONATE_${crypto.randomUUID()}`;
     const orderDate = Math.floor(Date.now() / 1000);
     const safeReturnPath = getSafeReturnPath(returnPath);
-    const amountMinor = moneyToMinor(amount);
+    const amountMinor = moneyToMinor(chargeAmount);
     const isMonthly = donationSchedule === "monthly";
     const dateNext = isMonthly ? getNextMonthlyPaymentDate() : undefined;
-    const { guardianshipAmount: _guardianshipAmount, ...persistedDonationTarget } = donationTarget;
+    const persistedDonationTarget = {
+      ...(donationTarget.donationTargetId ? { donationTargetId: donationTarget.donationTargetId } : {}),
+      donationTargetName: donationTarget.donationTargetName,
+      ...(donationTarget.collectionId ? { collectionId: donationTarget.collectionId } : {}),
+    };
 
     await getPaymentsClient().create({
       _id: getDonateOrderDocumentId(orderReference),
@@ -157,7 +238,11 @@ export async function POST(request: Request) {
       origin: "checkout",
       orderReference,
       amountMinor,
-      expectedAmount: amount,
+      expectedAmount: chargeAmount,
+      ...(rates ? { inputAmount: amount, inputCurrency, exchangeRate: rates[inputCurrency as "USD" | "EUR"] } : {}),
+      ...(donationPurpose === "gift" ? { quantity } : {}),
+      ...(donorEmailEncrypted ? { donorEmailEncrypted } : {}),
+      ...(donorPhotoAssetId ? { donorPhotoAssetId } : {}),
       currency: "UAH",
       productName,
       productCount: 1,
@@ -191,11 +276,11 @@ export async function POST(request: Request) {
       merchantDomainName,
       orderReference,
       orderDate,
-      amount,
+      chargeAmount,
       "UAH",
       productName,
       "1",
-      amount,
+      chargeAmount,
     ].join(";");
     const merchantSignature = crypto
       .createHmac("md5", merchantSecretKey)
@@ -208,10 +293,12 @@ export async function POST(request: Request) {
       merchantSignature,
       orderReference,
       orderDate,
-      amount,
+      amount: chargeAmount,
       currency: "UAH",
+      language,
+      ...(email ? { clientEmail: email } : {}),
       productName: [productName],
-      productPrice: [amount],
+      productPrice: [chargeAmount],
       productCount: [1],
       returnUrl: `${baseUrl}/api/wayforpay/return`,
       serviceUrl: `${baseUrl}/api/wayforpay/callback`,
@@ -220,13 +307,16 @@ export async function POST(request: Request) {
             regularMode: "monthly",
             regularBehavior: "preset",
             regularOn: 1,
-            regularAmount: amount,
+            regularAmount: chargeAmount,
             dateNext,
             paymentSystems: "card;googlePay;applePay",
           }
         : {}),
     });
   } catch (error) {
+    if (error instanceof AmountMismatchError) {
+      return NextResponse.json({ error: "Gift price changed" }, { status: 409 });
+    }
     if (error instanceof RequestBodyTooLargeError) {
       return NextResponse.json({ error: "Request body is too large" }, { status: 413 });
     }

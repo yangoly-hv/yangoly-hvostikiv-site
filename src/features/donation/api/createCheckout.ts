@@ -2,7 +2,7 @@ import "client-only";
 
 import { getWayforpayFormFields, isWayforpayCheckoutPayload } from "@/shared/lib/wayforpayForm";
 
-import type { DonationSchedule, DonationTarget } from "../model/purpose";
+import type { DonationCurrency, DonationSchedule, DonationTarget } from "../model/purpose";
 
 export type CreateCheckoutParams = {
   amount: number;
@@ -15,6 +15,10 @@ export type CreateCheckoutParams = {
   isAgreed?: boolean;
   donationSchedule?: DonationSchedule;
   isRecurringAgreed?: boolean;
+  email?: string;
+  donorPhotoAssetId?: string;
+  currency?: DonationCurrency;
+  quantity?: number;
 };
 
 export async function createCheckout({
@@ -28,6 +32,10 @@ export async function createCheckout({
   isAgreed = false,
   donationSchedule = "oneTime",
   isRecurringAgreed = false,
+  email,
+  donorPhotoAssetId,
+  currency = "UAH",
+  quantity,
 }: CreateCheckoutParams) {
   const response = await fetch("/api/wayforpay/checkout", {
     method: "POST",
@@ -43,6 +51,10 @@ export async function createCheckout({
       donationSchedule,
       isRecurringAgreed,
       returnPath,
+      currency,
+      ...(email ? { email } : {}),
+      ...(donorPhotoAssetId ? { donorPhotoAssetId } : {}),
+      ...(quantity && quantity > 1 ? { quantity } : {}),
     }),
   });
   const data: unknown = await response.json().catch(() => null);

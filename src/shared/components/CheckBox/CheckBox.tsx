@@ -3,7 +3,7 @@ import { ICheckBoxProps } from "@/shared/types";
 import React, { useCallback, useId } from "react";
 import { CheckboxIcon } from "../../../../public/images/icons";
 
-const CheckBox = ({ label, error, onChange, checked = false, ...props }: ICheckBoxProps) => {
+const CheckBox = ({ label, error, onChange, checked = false, labelClassName, ...props }: ICheckBoxProps) => {
   const id = useId();
 
   const handleChange = useCallback(
@@ -30,7 +30,7 @@ const CheckBox = ({ label, error, onChange, checked = false, ...props }: ICheckB
           variant={error ? "error" : checked ? "checked" : "default"}
         />
       </span>
-      <span className="text-[18px] text-[#1D1D1D] leading-[133%]">{label}</span>
+      <span className={labelClassName ?? "text-[18px] text-[#1D1D1D] leading-[133%]"}>{label}</span>
     </label>
   );
 };

@@ -12,7 +12,7 @@ const PartnershipHelpCards = async () => {
   );
 
   return (
-    <section className="container px-4 xl:px-[40px] mx-auto pb-[60px] lg:pb-[80px]">
+    <section className="site-container pb-[60px] lg:pb-[80px]">
       <motion.h2
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}

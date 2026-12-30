@@ -10,4 +10,6 @@ export type CollectionLabels = {
   until: string;
   empty: string;
   toHome: string;
+  jarLink: string;
+  checkoutTitle: string;
 };

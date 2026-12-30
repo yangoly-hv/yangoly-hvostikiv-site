@@ -70,6 +70,8 @@ export const getDonationPurposeLabel = (
       return `Опіка хвостика: ${targetName}`;
     case "foundation":
       return "Підтримка роботи фонду";
+    case "gift":
+      return `Подарунок з каталогу: ${targetName}`;
   }
 };
 
