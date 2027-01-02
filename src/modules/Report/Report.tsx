@@ -50,22 +50,22 @@ export default function Report({ translation, report, locale }: ReportProps) {
       <div className="site-container">
         <div className="lg:flex items-center justify-between gap-x-[141px] mb-[32px] lg:mb-[44px]">
           <div className="lg:w-[70.3%]">
-            <motion.h2
+            <motion.p
               variants={fadeInAt()}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="font-arial font-normal mb-[12px] text-[18px] lg:text-[24px] leading-[130%]"
+              className="mb-[12px] text-[16px] font-semibold uppercase tracking-wide text-dark/70 lg:text-[18px]" data-meta
             >
               {date}
-            </motion.h2>
+            </motion.p>
 
             <motion.h1
               variants={fadeInAt(0.2)}
-              initial="hidden"
+              initial={false}
               whileInView="visible"
               viewport={{ once: true }}
-              className="font-arial uppercase text-[24px] lg:text-[32px] font-normal leading-[130%]"
+              className="page-title"
             >
               {title}
             </motion.h1>

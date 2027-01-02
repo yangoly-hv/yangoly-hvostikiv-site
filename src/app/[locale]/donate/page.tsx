@@ -30,7 +30,7 @@ export default async function DonatePage({ params }: PageParams) {
     <section className="pb-[calc(var(--section-y)/2)] pt-[40px] xl:pt-[72px]">
       <div className="site-container">
         <header className="mb-[var(--stack-lg)] max-w-[760px]">
-          <h1 className="section-title text-dark">{t("title")}</h1>
+          <h1 className="page-title text-dark">{t("title")}</h1>
           <p className="mt-[var(--stack-sm)] text-[16px] leading-[150%] text-dark/75 lg:text-[18px]">{t("lede")}</p>
         </header>
 
@@ -42,7 +42,7 @@ export default async function DonatePage({ params }: PageParams) {
           <aside className="flex flex-col gap-[var(--stack-md)] lg:col-span-5">
             {settings.showGiftsCatalog ? (
               <div className="card-surface flex flex-col gap-3 p-5 sm:p-6">
-                <h2 className="font-arial text-[18px] uppercase text-dark">{t("giftsTitle")}</h2>
+                <h2 className="card-title text-dark">{t("giftsTitle")}</h2>
                 <p className="text-[15px] leading-[150%] text-dark/75">{t("giftsText")}</p>
                 <Link href="/gifts" className={`${primaryButtonClassName} self-start`}>
                   {t("giftsButton")}
@@ -52,7 +52,7 @@ export default async function DonatePage({ params }: PageParams) {
 
             {settings.oneTimeDonationJarUrl ? (
               <div className="card-surface flex flex-col gap-3 p-5 sm:p-6">
-                <h2 className="font-arial text-[18px] uppercase text-dark">{t("jarTitle")}</h2>
+                <h2 className="card-title text-dark">{t("jarTitle")}</h2>
                 <p className="text-[15px] leading-[150%] text-dark/75">{t("jarText")}</p>
                 <a href={settings.oneTimeDonationJarUrl} target="_blank" rel="noopener noreferrer" className={`${outlineButtonClassName} self-start`}>
                   {t("jarButton")}
@@ -60,8 +60,8 @@ export default async function DonatePage({ params }: PageParams) {
               </div>
             ) : null}
 
-            <div id="requisites" className="scroll-mt-[110px]">
-              <h2 className="mb-[var(--stack-sm)] font-arial text-[18px] uppercase text-dark">{t("requisitesTitle")}</h2>
+            <div id="requisites" data-card className="scroll-mt-[110px]">
+              <h2 className="mb-[var(--stack-sm)] card-title text-dark">{t("requisitesTitle")}</h2>
               <RequisitesList requisites={settings.requisites} locale={locale} />
             </div>
           </aside>

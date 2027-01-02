@@ -51,7 +51,7 @@ export default async function GiftsBoardPage({ params }: PageParams) {
       <div className="site-container">
         <header className="mb-[var(--stack-lg)] flex flex-col gap-[var(--stack-sm)] lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[760px]">
-            <h1 className="section-title text-dark">{t("title")}</h1>
+            <h1 className="page-title text-dark">{t("title")}</h1>
             <p className="mt-[var(--stack-sm)] text-[16px] leading-[150%] text-dark/75 lg:text-[18px]">
               {t("lede", { usd: settings.boardThresholdUsd })}
             </p>

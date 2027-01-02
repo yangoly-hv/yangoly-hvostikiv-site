@@ -18,8 +18,7 @@ export default function VolunteeringCardContent({
     <div className={mobile ? "px-4" : "z-2 px-4 pl-[36px]"}>
       <h3
         className={clsx(
-          "mb-3 font-arial tracking-[-0.225px] leading-[141%] whitespace-pre-line",
-          mobile ? "text-[24px] lg:text-[32px]" : "text-[32px]",
+          "card-title mb-3 whitespace-pre-line",
           !mobile && index === 0 && "w-full max-w-[420px]",
           !mobile && index === 1 && "w-full max-w-[561px]",
         )}

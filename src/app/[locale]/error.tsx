@@ -11,7 +11,7 @@ export default function Error({
 
   return (
     <main className="site-container flex min-h-[50vh] flex-col items-center justify-center gap-6 text-center text-dark">
-      <h1 className="font-arial text-2xl font-black uppercase">
+      <h1 className="page-title">
         {locale === "uk" ? "Не вдалося завантажити сторінку" : "Unable to load this page"}
       </h1>
       <p>

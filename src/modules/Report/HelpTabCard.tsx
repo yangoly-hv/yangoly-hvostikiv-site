@@ -43,7 +43,7 @@ function HelpTabCard({title,
 
                 {/* TEXT */}
                 <div>
-                    <h3 className="mb-[12px] text-[20px] lg:text-[24px] font-semibold">
+                    <h3 className="card-title mb-[12px]">
                         {title}
                     </h3>
                     <div className="hidden sm:block text-[14px] leading-[130%]">

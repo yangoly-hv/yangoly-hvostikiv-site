@@ -27,7 +27,7 @@ const Contacts = async () => {
                   transition: { duration: 0.6, delay: 0.1 },
                 },
               }}
-              className="mb-3 font-arial font-black text-[24px] lg:text-[32px] text-white leading-[130%] uppercase text-center lg:text-left"
+              className="section-title mb-3 text-white text-center lg:text-left"
             >
               {t("title")}
             </motion.h2>
@@ -105,22 +105,28 @@ const Contacts = async () => {
           <ContactForm lang={lang} />
         </div>
       </div>
-      <div className="hidden xl:block absolute bottom-0 right-[35%] z-10 w-[678px] aspect-678/571">
+      {/* Decoration between the text column and the form: starts 30px after the 340px text column from the
+          container's left content edge and scales down on narrower desktops, so it
+          never covers the text and only tucks behind the form's edge. */}
+      <div
+        aria-hidden
+        className="pointer-events-none hidden xl:block absolute bottom-0 z-[5] [--dog-w:clamp(400px,calc(50.2vw-286px),678px)] w-(--dog-w) aspect-678/571 left-[calc((100vw-min(100vw,var(--content-max)+2*var(--gutter)))/2+var(--gutter)+370px-0.09*var(--dog-w))]"
+      >
         <SafeImage
-            src="/images/contacts-union.png"
-            alt="Two dogs"
-            width={274}
-            height={373}
-            priority
-            className="w-[274px] h-auto absolute bottom-0 left-[60px] -z-10"
+          src="/images/contacts-union.png"
+          alt=""
+          width={274}
+          height={373}
+          sizes="274px"
+          className="w-[40.4%] h-auto absolute bottom-0 left-[8.85%] -z-10"
         />
         <SafeImage
           src="/images/contacts-dog.webp"
-          alt="Two dogs"
+          alt=""
           width={682}
           height={571}
-          priority
-          className="w-[682px] h-auto absolute bottom-0 left-[10px]"
+          sizes="(min-width: 1366px) 682px, 1px"
+          className="w-[100.6%] h-auto absolute bottom-0 left-[1.5%]"
         />
       </div>
     </section>

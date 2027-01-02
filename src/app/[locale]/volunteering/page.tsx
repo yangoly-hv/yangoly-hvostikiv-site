@@ -36,7 +36,7 @@ export default async function VolunteeringPage({ params }: PageParams) {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           viewport={{ once: true, amount: 0.2 }}
-          className="text-center mt-[60px] mb-[40px] font-arial text-[24px] lg:text-[44px] leading-[130%] uppercase"
+          className="page-title text-center mt-[60px] mb-[40px]"
         >
           {t("title")}
         </motion.h1>

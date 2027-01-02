@@ -52,13 +52,14 @@ export default function Tails({ data, translation, lang, filter, page, filterOpt
               <motion.li
                 key={tail.id}
                 variants={generalSlideUp}
-                initial="hidden"
+                // The first row is the page's largest paint: show it at once, no fade-in.
+                initial={index < 4 ? false : "hidden"}
                 whileInView="visible"
                 viewport={{ once: true }}
                 custom={index * 0.2}
                 className="w-full sm:w-[calc(50%-10px)] lg:w-[calc(33%-13.33px)] laptop:w-[calc(25%-15px)]"
               >
-                <TailCard tail={tail} translation={translation} />
+                <TailCard tail={tail} translation={translation} priority={index < 4} />
               </motion.li>
             ))}
           </ul>

@@ -33,7 +33,7 @@ const Paragraphs = ({ title, paragraphs, mobTitle, deskTitle }: ParagraphsProps)
                 transition: { duration: 0.6, ease: "easeOut", delay: 0.4 },
               },
             }}
-            className="text-dark text-[24px] lg:text-[32px] leading-[130%] font-black uppercase font-arial text-center mb-[24px] lg:mb-[48px]"
+            className="section-title text-dark text-center mb-[24px] lg:mb-[48px]"
           >
             {title}
           </motion.h2>
@@ -67,7 +67,7 @@ const Paragraphs = ({ title, paragraphs, mobTitle, deskTitle }: ParagraphsProps)
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
             viewport={{ once: true, amount: 0.2 }}
-            className="lg:hidden block md:text-left text-center font-arial  text-[24px]  leading-[130%] "
+            className="section-title normal-case lg:hidden block md:text-left text-center"
           >
             {mobTitle}
           </motion.h2>
@@ -76,7 +76,7 @@ const Paragraphs = ({ title, paragraphs, mobTitle, deskTitle }: ParagraphsProps)
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
             viewport={{ once: true, amount: 0.2 }}
-            className="hidden lg:block max-w-[1039px] mx-auto font-arial  text-[28px]  leading-[130%] "
+            className="section-title normal-case hidden lg:block max-w-[1039px] mx-auto"
           >
             {deskTitle}
           </motion.h2>

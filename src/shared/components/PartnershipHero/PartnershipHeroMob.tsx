@@ -65,7 +65,7 @@ const PartnershipHeroMob = async () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
           viewport={{ once: true, amount: 0.2 }}
-          className="font-arial text-center text-[18px] uppercase leading-[130%] text-black"
+          className="section-title text-center text-black"
         >
           {t("heroTitle")}
         </motion.h2>
@@ -75,7 +75,7 @@ const PartnershipHeroMob = async () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
           viewport={{ once: true, amount: 0.2 }}
-          className="text-center text-[12px] leading-[130%] w-[301px]"
+          className="text-center text-[14px] leading-[140%] w-[301px]"
         >
           {t("heroSubtitle")}
         </motion.p>

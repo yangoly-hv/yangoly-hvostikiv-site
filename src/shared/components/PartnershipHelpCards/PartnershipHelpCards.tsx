@@ -18,7 +18,7 @@ const PartnershipHelpCards = async () => {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
         viewport={{ once: true, amount: 0.2 }}
-        className="uppercase text-center font-arial leading-[130%] text-[24px] lg:text-[44px] font-black mb-[40px] lg:mb-[64px]"
+        className="section-title text-center mb-[40px] lg:mb-[64px]"
       >
         {t("title")}
       </motion.h2>
@@ -35,7 +35,7 @@ const PartnershipHelpCards = async () => {
             style={{ backgroundColor: card.bgColor }}
           >
             <div className="flex-1 flex flex-col relative">
-              <h3 className="text-[24px] lg:text-[32px] max-w-[393px] font-arial leading-[117%] lg:leading-[106%] mb-3 lg:mb-6 tracking-[-0.22px]">
+              <h3 className="card-title max-w-[393px] mb-3 lg:mb-6">
                 {card.title}
               </h3>
               <p className="text-[14px] lg:text-[18px] max-w-[340px] leading-[112%] lg:leading-[133%] flex-1 tracking-[-0.22px]">

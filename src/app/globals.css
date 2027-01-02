@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Ranga&display=swap')
-layer(base);
 @import 'tailwindcss';
 
 @theme {
@@ -29,7 +27,7 @@ layer(base);
 
   --font-raleway: var(--font-raleway), serif;
   --font-arial: var(--font-unbounded), 'Arial Black', serif;
-  --font-ranga: Ranga, cursive;
+  --font-ranga: var(--font-ranga-face), cursive;
 
   --animate-marquee: marquee 40s linear infinite;
   --animate-marquee2: marquee2 40s linear infinite;
@@ -136,13 +134,35 @@ layer(base);
   padding-block: calc(var(--section-y) / 2);
 }
 
-/* One heading size for every section title. */
+/*
+  Type scale. Three heading tiers, each one size at every width:
+  page-title (the page's h1), section-title (a section's h2) and card-title
+  (a card's h3). Components never set their own heading sizes.
+  1440px: 40 / 32 / 24. 390px: 24 / 20 / 18.
+*/
+@utility page-title {
+  font-family: var(--font-arial);
+  font-weight: 700;
+  font-size: clamp(24px, calc(1.8vw + 16px), 40px);
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
 @utility section-title {
   font-family: var(--font-arial);
   font-weight: 700;
-  font-size: clamp(24px, calc(2.2vw + 10px), 44px);
-  line-height: 1.15;
+  font-size: clamp(20px, calc(1.2vw + 15px), 32px);
+  line-height: 1.25;
   text-transform: uppercase;
+  text-wrap: balance;
+}
+
+@utility card-title {
+  font-family: var(--font-arial);
+  font-weight: 700;
+  font-size: clamp(18px, calc(0.6vw + 15.5px), 24px);
+  line-height: 1.3;
   text-wrap: balance;
 }
 

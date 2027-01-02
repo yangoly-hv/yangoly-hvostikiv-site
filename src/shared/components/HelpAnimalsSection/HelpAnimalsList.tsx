@@ -46,7 +46,7 @@ const HelpAnimalsList = ({ list }: { list: IHelpAnimalsListItem[] }) => (
               height={44}
               className="h-8 w-8 lg:h-11 lg:w-11"
             />
-            <h3 className="font-arial text-[24px] leading-[130%] lg:text-[32px]">
+            <h3 className="card-title">
               {item.title}
             </h3>
           </div>

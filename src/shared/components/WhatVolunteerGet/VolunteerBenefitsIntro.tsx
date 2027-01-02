@@ -25,7 +25,7 @@ export default function VolunteerBenefitsIntro({
     >
       <motion.h2
         variants={listItemVariants}
-        className="font-arial text-[24px] uppercase leading-[130%] lg:text-[32px]"
+        className="section-title"
       >
         {title}
       </motion.h2>

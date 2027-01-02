@@ -38,7 +38,7 @@ export default function BlogArticleHero({
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="mb-7 text-[32px] font-bold leading-[130%] lg:text-[40px]"
+          className="page-title normal-case mb-7"
         >
           {title}
         </motion.h1>

@@ -27,7 +27,7 @@ const Partners = async ({ withTitle = true, ...props }: IPartnersProps) => {
               transition: { duration: 0.6, delay: 0.2 },
             },
           }}
-          className="text-[24px] xl:text-[32px] text-dark font-arial font-black uppercase leading-[130%] text-center mb-8"
+          className="section-title text-dark text-center mb-8"
         >
           {t("title")}
         </motion.h2>

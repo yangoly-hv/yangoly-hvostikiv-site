@@ -11,9 +11,11 @@ import SafeImage from "@/shared/components/SafeImage/SafeImage";
 interface TailCardProps extends ComponentProps<"div"> {
   tail: TailViewModel;
   translation: ITails;
+  /** Load the photo eagerly (first row of the grid). */
+  priority?: boolean;
 }
 
-const TailCard = ({ tail, translation }: TailCardProps) => {
+const TailCard = ({ tail, translation, priority = false }: TailCardProps) => {
   const { name, image, cardImage, description, sex, sterilized, slug } = tail;
   const cardImageSrc = cardImage || image;
   const descriptionText = description
@@ -30,7 +32,7 @@ const TailCard = ({ tail, translation }: TailCardProps) => {
           <motion.div variants={slideUpAt()} initial="hidden" whileInView="visible" viewport={{ once: true }}>
             <Link href={`/tails/${slug}`}>
               <div className="relative w-full mb-[26px] aspect-6/5 rounded-[16px] overflow-hidden">
-                <SafeImage src={cardImageSrc} alt={name} fill className="object-cover object-center rounded-[16px]" sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw" />
+                <SafeImage src={cardImageSrc} alt={name} fill priority={priority} className="object-cover object-center rounded-[16px]" sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw" />
               </div>
             </Link>
           </motion.div>

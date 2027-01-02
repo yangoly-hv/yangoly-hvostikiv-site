@@ -40,7 +40,7 @@ const TailInfo = ({
         </motion.div>
       )}
       <div className="flex flex-col justify-center w-full max-w-[706px] lg:max-w-full p-6 lg:px-[76px] bg-white rounded-[12px] lg:rounded-none">
-        <motion.h1 variants={fadeIn} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0.2} className="mb-4 lg:mb-5 font-arial font-black text-black text-[24px] lg:text-[32px] leading-[130%]">
+        <motion.h1 variants={fadeIn} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0.2} className="page-title normal-case mb-4 lg:mb-5 text-black">
           {tail.name}
         </motion.h1>
 

@@ -37,7 +37,7 @@ const VolunteerCard = ({ volunteer, contributionLabel }: VolunteerCardProps) => 
           </span>
         )}
       </div>
-      <h3 className="font-arial text-[16px] leading-[130%] xl:text-[20px]">
+      <h3 className="card-title">
         {volunteer.name}
       </h3>
       <p className="mt-1.5 text-[13px] leading-[145%] text-dark/70 xl:text-[15px]">

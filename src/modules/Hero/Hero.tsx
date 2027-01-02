@@ -24,7 +24,7 @@ const slides: HeroSlide[] = [
 const Hero = async () => {
   const t = await getTranslations("Hero");
   return (
-    <section className="relative z-0 mt-[-72px] overflow-hidden bg-dark lg:mt-[-80px] 2xl:mt-[-88px]">
+    <section data-hero className="relative z-0 mt-[-72px] overflow-hidden bg-dark lg:mt-[-80px] 2xl:mt-[-88px]">
       <HeroSlideshow
         slides={slides}
         railLabel={t("galleryLabel")}
@@ -39,7 +39,8 @@ const Hero = async () => {
             whileInView="visible"
             viewport={{ once: true }}
             variants={{
-              hidden: { opacity: 0, y: 24 },
+              // Visible from the first paint (this is the LCP); only a short slide after hydration.
+              hidden: { opacity: 1, y: 12 },
               visible: {
                 opacity: 1,
                 y: 0,
@@ -55,7 +56,8 @@ const Hero = async () => {
             whileInView="visible"
             viewport={{ once: true }}
             variants={{
-              hidden: { opacity: 0, y: 24 },
+              // Visible from the first paint (this is the LCP); only a short slide after hydration.
+              hidden: { opacity: 1, y: 12 },
               visible: {
                 opacity: 1,
                 y: 0,
@@ -73,7 +75,7 @@ const Hero = async () => {
           whileInView="visible"
           viewport={{ once: true }}
           variants={{
-            hidden: { opacity: 0 },
+            hidden: { opacity: 1 },
             visible: {
               opacity: 1,
               transition: { duration: 0.9, delay: 0.35, ease: "easeOut" },

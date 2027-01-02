@@ -31,10 +31,10 @@ export default function Tail({
         <div className="site-container">
           <div className="mt-8">
             <Link
-              className="group flex justify-center lg:justify-between items-center font-arial font-black uppercase text-[24px] lg:text-[32px] leading-[130%] transition-colors duration-300 focus-visible:text-gray/60 xl:hover:text-gray/60"
+              className="group flex justify-center lg:justify-between items-center transition-colors duration-300 focus-visible:text-gray/60 xl:hover:text-gray/60"
               href="/tails"
             >
-              <motion.h2 variants={fadeInAt()} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-dark">
+              <motion.h2 variants={fadeInAt()} initial="hidden" whileInView="visible" viewport={{ once: true }} className="section-title text-dark">
                 {translation.allTails}
               </motion.h2>
               <motion.div variants={slideUpAt(0.2)} initial="hidden" whileInView="visible" viewport={{ once: true }}>

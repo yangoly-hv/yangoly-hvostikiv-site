@@ -19,7 +19,7 @@ const WhatMakesUsDifferent = async () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           viewport={{ once: true, amount: 0.2 }}
-          className="uppercase font-arial text-[20px] xl:text-[32px] text-black xl:font-black leading-[100%] xl:leading-[140%] mb-8 md:mb-10 whitespace-pre-line lg:whitespace-normal"
+          className="section-title text-black mb-8 md:mb-10 whitespace-pre-line lg:whitespace-normal"
         >
           {title}
         </motion.h2>

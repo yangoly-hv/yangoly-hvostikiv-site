@@ -30,7 +30,7 @@ export default async function Volunteers() {
         <AnimatedWrapper
           as="h2"
           animation={fadeInAnimation({ y: 30 })}
-          className="mb-3 text-center font-arial text-[20px] uppercase leading-[130%] xl:mb-4 xl:text-[32px]"
+          className="section-title mb-3 text-center xl:mb-4"
         >
           {t("title")}
         </AnimatedWrapper>
