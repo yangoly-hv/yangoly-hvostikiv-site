@@ -74,4 +74,9 @@ describe("getRevalidationTargets", () => {
     expect(result.tags).toEqual(["partners:list"]);
     expect(result.paths).toEqual(["/uk/partnership", "/en/partnership"]);
   });
+
+  it("re-renders the gift pages when site settings change (the catalog switch)", () => {
+    const { paths } = getRevalidationTargets({ _id: "siteSettings", _type: "siteSettings", operation: "update" });
+    expect(paths).toEqual(expect.arrayContaining(["/uk/gifts", "/en/gifts", "/uk/gifts/board", "/en/gifts/board"]));
+  });
 });
