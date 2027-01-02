@@ -16,7 +16,7 @@ const HelpSection = async () => {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
         viewport={{ once: true, amount: 0.2 }}
-        className="text-[24px] lg:text-[32px] leading-[130%] uppercase font-arial"
+        className="section-title"
       >
         {t("helpTitle")}
       </motion.h2>

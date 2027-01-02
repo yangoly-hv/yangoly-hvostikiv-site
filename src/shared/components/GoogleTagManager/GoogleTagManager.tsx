@@ -8,7 +8,8 @@ export default function GoogleTagManager() {
 
   return (
     <>
-      <Script id="google-tag-manager" strategy="afterInteractive">
+      {/* lazyOnload keeps GTM off the critical path; events pushed earlier wait in window.dataLayer. */}
+      <Script id="google-tag-manager" strategy="lazyOnload">
         {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=

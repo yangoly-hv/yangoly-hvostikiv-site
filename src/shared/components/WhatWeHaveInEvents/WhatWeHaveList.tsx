@@ -37,10 +37,10 @@ const WhatWeHaveList = ({ list }: { list: IWhatWeHaveItem[] }) => {
                 />
               </div>
               <div className="px-4 py-4 flex flex-col">
-                <h3 className="font-arial text-[18px] leading-[130%] text-center mb-2">
+                <h3 className="card-title text-center mb-2">
                   {item.title}
                 </h3>
-                <p className="text-[12px] leading-[120%] text-center">
+                <p className="text-[14px] leading-[140%] text-center">
                   {item.text}
                 </p>
               </div>
@@ -96,10 +96,10 @@ const WhatWeHaveList = ({ list }: { list: IWhatWeHaveItem[] }) => {
                     alt="Funny item"
                     className="absolute bottom-[20px] left-[55px] rotate-30"
                   />
-                  <h3 className="font-arial text-[18px] lg:text-[40px] leading-[130%] text-center mb-3">
+                  <h3 className="card-title text-center mb-3">
                     {item.title}
                   </h3>
-                  <p className="text-[12px] lg:text-[20px] leading-[120%] text-center">
+                  <p className="text-[14px] lg:text-[18px] leading-[140%] text-center">
                     {item.text}
                   </p>
                 </div>
@@ -121,10 +121,10 @@ const WhatWeHaveList = ({ list }: { list: IWhatWeHaveItem[] }) => {
                     alt="Funny item"
                     className="absolute bottom-[20px] right-[55px] rotate-30"
                   />
-                  <h3 className="font-arial text-[18px] lg:text-[40px] leading-[130%] text-center mb-3">
+                  <h3 className="card-title text-center mb-3">
                     {item.title}
                   </h3>
-                  <p className="text-[12px] lg:text-[20px] leading-[120%] text-center">
+                  <p className="text-[14px] lg:text-[18px] leading-[140%] text-center">
                     {item.text}
                   </p>
                 </div>

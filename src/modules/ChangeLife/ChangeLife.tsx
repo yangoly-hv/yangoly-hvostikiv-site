@@ -21,14 +21,14 @@ export default async function ChangeLife() {
             <AnimatedWrapper
               as="h2"
               animation={fadeInAnimation({ y: 30 })}
-              className="md:w-[363px] xl:w-[383px] laptop:w-[463px] mb-2 md:mb-4 text-center md:text-left uppercase font-arial text-[18px] xl:text-[32px] leading-[127%] laptop:leading-[140%]"
+              className="md:w-[363px] xl:w-[383px] laptop:w-[463px] section-title mb-2 md:mb-4 text-center md:text-left"
             >
               {t("title")}
             </AnimatedWrapper>
             <AnimatedWrapper
               as="p"
               animation={fadeInAnimation({ y: 30, delay: 0.4 })}
-              className="md:w-[363px] xl:w-[383px] laptop:w-[515px] mb-[235px] md:mb-8 text-[12px] xl:text-[18px] leading-[130%] text-center md:text-left"
+              className="md:w-[363px] xl:w-[383px] laptop:w-[515px] mb-[235px] md:mb-8 text-[16px] xl:text-[18px] leading-[140%] text-center md:text-left"
             >
               {t("description")}
             </AnimatedWrapper>

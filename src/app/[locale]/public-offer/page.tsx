@@ -43,14 +43,14 @@ export default async function PublicOfferPage({ params }: PageParams) {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.55, ease: "easeOut" }}
                     viewport={{ once: true, amount: 0.2 }}
-                    className="mt-[60px] mb-[48px] text-center font-arial text-[24px] lg:text-[44px] leading-[130%] uppercase"
+                    className="page-title mt-[60px] mb-[48px] text-center"
                 >
                     {locale === "uk"
                         ? "Публічна оферта про надання благодійної пожертви"
                         : "Public Offer for Charitable Donation"}
                 </motion.h1>
 
-                <div className="mx-auto max-w-[900px] pb-[120px]">
+                <div data-prose className="mx-auto max-w-[900px] pb-[120px]">
                     <OfferDocument locale={(locale as "uk" | "en") === "uk" ? "uk" : "en"} />
                     <h2 className="mb-4 mt-10 text-[20px] font-semibold uppercase tracking-wide">
                         {locale === "uk" ? "Реквізити Фонду" : "Foundation details"}
@@ -73,7 +73,7 @@ function OfferDocument({ locale }: { locale: "uk" | "en" }) {
     const blocks = parseLines(lines);
 
     return (
-        <article className="text-[#1D1D1D]">
+        <article data-prose className="text-[#1D1D1D]">
             {blocks.map((b, idx) => {
                 if (b.type === "title") {
                     return (

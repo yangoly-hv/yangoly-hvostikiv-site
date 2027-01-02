@@ -19,7 +19,7 @@ const PartnershipBenefitsForYou = async () => {
       containerClassName="relative site-container bg-white pt-[40px] pb-[89px] lg:pt-[90px] lg:pb-[195px]"
       animalClassName="absolute z-10 bottom-[26px] left-1/2 h-[314px] w-[540px] -translate-x-1/2 sm:bottom-[40px] md:right-[-88px] lg:bottom-[119px] lg:left-auto lg:translate-x-0 xl:h-[676px] xl:w-[900px]"
       animalSrc="/images/partners/animals.webp"
-      titleClassName="mb-[34px] font-arial text-[24px] uppercase leading-[130%] text-black xl:text-[32px] xl:font-black xl:leading-[140%]"
+      titleClassName="section-title mb-[34px] text-black"
       panelClassName="relative w-full overflow-hidden rounded-[8px] bg-[#F4E1C1] px-[30px] pt-[32px] pb-[217px] text-left lg:pt-[64px] lg:pb-[64px]"
       thirdPawClassName="absolute bottom-[77px] left-[-18px] h-[79px] w-[79px] rotate-150 text-[#BB9B53] opacity-30 lg:bottom-[265px] lg:left-auto lg:right-[538px] lg:h-[131px] lg:w-[131px]"
     >

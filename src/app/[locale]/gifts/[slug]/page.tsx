@@ -73,7 +73,7 @@ export default async function GiftPage({ params }: PageParams<{ slug: string }>)
               {gift.isUrgent ? (
                 <span className="self-start rounded-full bg-orange-bright px-3 py-1 text-[12px] font-bold uppercase text-dark">{t("urgent")}</span>
               ) : null}
-              <h1 className="font-arial text-[26px] uppercase leading-[120%] text-dark [overflow-wrap:anywhere] lg:text-[34px]">{gift.title}</h1>
+              <h1 className="page-title text-dark [overflow-wrap:anywhere]">{gift.title}</h1>
               {gift.recipient ? <p className="text-[15px] text-dark/65">{t("forWhom", { recipient: gift.recipient })}</p> : null}
             </div>
 
@@ -96,7 +96,7 @@ export default async function GiftPage({ params }: PageParams<{ slug: string }>)
 
             {gift.why ? (
               <div className="flex flex-col gap-[var(--stack-sm)]">
-                <h2 className="font-arial text-[18px] uppercase text-dark">{t("why")}</h2>
+                <h2 className="card-title text-dark">{t("why")}</h2>
                 <p className="whitespace-pre-line text-[16px] leading-[160%] text-dark/80">{gift.why}</p>
               </div>
             ) : null}
@@ -105,7 +105,7 @@ export default async function GiftPage({ params }: PageParams<{ slug: string }>)
 
         {purchases.length ? (
           <div className="mt-[var(--section-y)]">
-            <h2 className="mb-[var(--stack-md)] font-arial text-[20px] uppercase text-dark">{t("recent")}</h2>
+            <h2 className="section-title mb-[var(--stack-md)] text-dark">{t("recent")}</h2>
             <ul className="grid gap-[var(--stack-md)] sm:grid-cols-2 lg:grid-cols-4">
               {purchases.map((purchase) => (
                 <li key={purchase.id} className="card-surface flex flex-col gap-2 p-5">

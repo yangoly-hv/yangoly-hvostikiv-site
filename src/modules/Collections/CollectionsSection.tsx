@@ -38,7 +38,7 @@ export default async function CollectionsSection({ lang }: { lang: AppLocale }) 
         <AnimatedWrapper
           as="h2"
           animation={fadeInAnimation({ y: 30 })}
-          className="mb-6 text-center font-arial text-[20px] uppercase leading-[130%] xl:mb-12 xl:text-[32px]"
+          className="section-title mb-6 text-center xl:mb-12"
         >
           {labels.title}
         </AnimatedWrapper>

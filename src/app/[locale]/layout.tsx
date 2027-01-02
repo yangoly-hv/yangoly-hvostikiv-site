@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Raleway, Unbounded } from "next/font/google";
+import { Ranga, Raleway, Unbounded } from "next/font/google";
+import { preconnect } from "react-dom";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -34,8 +35,9 @@ export async function generateMetadata({
   return getPageMetadata({ locale });
 }
 
+// Variable font: one file per alphabet covers every weight the site uses (300-900),
+// instead of twelve static files competing with the first paint.
 const raleway = Raleway({
-  weight: ["300", "400", "500", "600", "700", "900"],
   variable: "--font-raleway",
   subsets: ["latin", "cyrillic"],
 });
@@ -45,11 +47,21 @@ const unbounded = Unbounded({
   subsets: ["latin", "cyrillic"],
 });
 
+// Self-hosted instead of a render-blocking Google Fonts @import; only the big numerals use it.
+const ranga = Ranga({
+  weight: "400",
+  variable: "--font-ranga-face",
+  subsets: ["latin"],
+  preload: false,
+});
+
 export default async function LocaleLayout({
   children,
   params,
 }: Readonly<LocaleLayoutProps>) {
   const { locale } = await params;
+  // Photos come from the Sanity CDN: open the connection before the first <img> asks.
+  preconnect("https://cdn.sanity.io");
   if (!hasLocale(locales, locale)) notFound();
 
   setRequestLocale(locale);
@@ -76,7 +88,7 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html lang={locale} className={`${raleway.variable} ${unbounded.variable}`}>
+    <html lang={locale} className={`${raleway.variable} ${unbounded.variable} ${ranga.variable}`}>
       <body>
         <MetaPixel />
         <GoogleTagManager />

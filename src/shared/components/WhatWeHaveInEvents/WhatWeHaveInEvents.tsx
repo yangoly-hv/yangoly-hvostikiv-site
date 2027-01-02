@@ -21,7 +21,7 @@ const WhatWeHaveInEvents = async () => {
             transition: { duration: 0.6, ease: "easeOut", delay: 0.2 },
           },
         }}
-        className="text-dark text-[24px] lg:text-[32px] leading-[130%] uppercase font-arial text-center mb-[32px] lg:mb-[64px]"
+        className="section-title text-dark text-center mb-[32px] lg:mb-[64px]"
       >
         {t("title")}
       </motion.h2>

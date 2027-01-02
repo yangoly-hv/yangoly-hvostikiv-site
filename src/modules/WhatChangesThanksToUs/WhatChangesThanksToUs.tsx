@@ -14,7 +14,7 @@ const WhatChangesThanksToUs = async () => {
       containerClassName="relative site-container"
       animalClassName="absolute z-10 bottom-[-18px] left-1/2 h-[216px] w-[530px] -translate-x-1/2 md:bottom-[-107px] md:h-[340px] md:w-[700px] lg:right-[-22px] lg:left-auto lg:h-[458px] lg:w-[900px] lg:translate-x-0"
       animalSrc="/images/home/whatChanges/animals.webp"
-      titleClassName="mb-[34px] font-arial text-[24px] uppercase leading-[130%] text-black md:text-center xl:text-[32px] xl:font-black xl:leading-[140%]"
+      titleClassName="section-title mb-[34px] text-black md:text-center"
       panelClassName="relative w-full overflow-hidden rounded-[8px] bg-[#F4E1C1] px-[33px] pt-[32px] pb-[233px] text-left lg:pt-[64px] lg:pb-[64px]"
       thirdPawClassName="absolute bottom-[77px] left-[-18px] h-[79px] w-[79px] rotate-150 text-[#BB9B53] opacity-30 lg:bottom-[-42px] lg:left-[35%] lg:h-[131px] lg:w-[131px]"
     >

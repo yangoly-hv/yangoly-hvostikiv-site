@@ -27,7 +27,7 @@ const Benefits = async () => {
                 transition: { duration: 0.5, ease: "easeOut", delay: 0.4 },
               },
             }}
-            className="text-[24px] lg:text-[32px] text-center font-arial lg:leading-[45%] lg:normal-case font-black uppercase text-white mt-[40px] lg:mt-0"
+            className="section-title text-center text-white mt-[40px] lg:mt-0"
           >
             {t("title")}
           </motion.h2>

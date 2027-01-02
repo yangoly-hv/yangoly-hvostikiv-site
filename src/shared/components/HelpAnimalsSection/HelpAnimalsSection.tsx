@@ -19,7 +19,7 @@ const HelpAnimalsSection = async () => {
         viewport={{ once: true, amount: 0.2 }}
       >
         <motion.h2
-          className="text-[24px] uppercase leading-[130%] font-arial text-center lg:text-[32px] lg:text-left"
+          className="section-title text-center lg:text-left"
           variants={listItemVariants}
         >
           {t("title")}

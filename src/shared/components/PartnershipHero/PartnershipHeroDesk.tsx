@@ -57,7 +57,7 @@ const PartnershipHeroDesk = async () => {
         >
           <motion.h2
             variants={listItemVariants}
-            className="text-[32px] leading-[130%] uppercase font-arial"
+            className="section-title"
           >
             {t("heroTitle")}
           </motion.h2>

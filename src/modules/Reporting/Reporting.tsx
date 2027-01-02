@@ -22,7 +22,7 @@ export default function Reporting({
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="mb-8 xl:mb-12 font-arial font-black text-center text-[24px] xl:text-[32px] leading-[31.2px] xl:leading-[41.6px] uppercase"
+        className="page-title mb-8 xl:mb-12 text-center"
       >
         {translation.title}
       </motion.h1>

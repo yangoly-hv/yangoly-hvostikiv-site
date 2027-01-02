@@ -36,7 +36,7 @@ const VounteeringCardList = async ({
           className="pt-[23px] rounded-[8px] relative min-h-[340px] xl:row-span-2 xl:col-start-2 xl:row-start-5 "
         >
           <div className="px-6">
-            <h3 className="font-arial text-center text-[24px] tracking-[-0.225px] leading-[141%]">
+            <h3 className="card-title text-center">
               {formCard.title}
             </h3>
             <p className="mt-3 text-[18px] font-medium leading-[133%] text-center">
@@ -108,7 +108,7 @@ const VounteeringCardList = async ({
             className="pt-[23px] rounded-[8px] relative flex flex-col grow min-h-0"
           >
             <div className="px-6 flex-1">
-              <h3 className="font-arial text-center text-[24px] tracking-[-0.225px] leading-[141%]">
+              <h3 className="card-title text-center">
                 {formCard.title}
               </h3>
               <p className="mt-3 text-[18px] font-medium leading-[133%] text-center">

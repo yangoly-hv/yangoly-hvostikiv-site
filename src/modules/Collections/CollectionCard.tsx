@@ -83,7 +83,7 @@ export default function CollectionCard({
       </div>
 
       <div className="flex min-w-0 flex-col gap-4 p-5 sm:p-7 md:p-8 xl:gap-6 xl:p-12 desk:p-14">
-        <TitleTag className="font-arial text-[19px] leading-[128%] text-dark [overflow-wrap:anywhere] sm:text-[22px] xl:text-[30px]">
+        <TitleTag className="card-title text-dark [overflow-wrap:anywhere]">
           {collection.title}
         </TitleTag>
 

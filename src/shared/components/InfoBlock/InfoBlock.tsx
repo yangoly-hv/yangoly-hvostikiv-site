@@ -31,7 +31,7 @@ const InfoBlock = ({
           },
         }}
         className={clsx(
-          "text-[20px] xl:text-left uppercase font-extrabold text-center font-arial xl:text-[32px] text-[#140A01] leading-[130%] !mb-[28px]",
+          "section-title text-center xl:text-left text-[#140A01] !mb-[28px]",
           titleClassName
         )}
       >
