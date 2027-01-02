@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { parseClarityId } from "@/shared/lib/clarityId";
+import { DEFAULT_CLARITY_ID, parseClarityId } from "@/shared/lib/clarityId";
 
 import Clarity from "./Clarity";
 
@@ -14,9 +14,12 @@ describe("Microsoft Clarity", () => {
     expect(element.props.children).toContain('"clarity","script","abc123xyz"');
   });
 
-  it("clarity: renders nothing without a valid id", () => {
-    vi.stubEnv("NEXT_PUBLIC_CLARITY_ID", "");
-    expect(Clarity()).toBeNull();
+  it("clarity: falls back to the fund project when the env id is missing or invalid", () => {
+    for (const value of ["", "bad id\");alert(1)//"]) {
+      vi.stubEnv("NEXT_PUBLIC_CLARITY_ID", value);
+      const element = Clarity() as unknown as { props: { children: string } };
+      expect(element.props.children).toContain(`"clarity","script","${DEFAULT_CLARITY_ID}"`);
+    }
     expect(parseClarityId("bad id\");alert(1)//")).toBeNull();
   });
 });
