@@ -88,7 +88,8 @@ export const getRevalidationTargets = (
       break;
     case "siteSettings":
       target.tags.push(sanityTags.siteSettings);
-      target.paths.push(...localizedPaths());
+      // showGiftsCatalog decides whether the gift pages exist, so they must re-render too.
+      target.paths.push(...localizedPaths(), ...localizedPaths("/gifts"), ...localizedPaths("/gifts/board"));
       break;
     case "gift":
       target.tags.push(sanityTags.giftsList, sanityTags.sitemap);
